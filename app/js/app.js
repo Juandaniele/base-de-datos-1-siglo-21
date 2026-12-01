@@ -82,7 +82,9 @@
     runAlgebraOperation: runAlgebraOperation,
     runNormalizationStep: runNormalizationStep,
     runAStarStep: runAStarStep,
-    calculateLifecycle: calculateLifecycle
+    calculateLifecycle: calculateLifecycle,
+    convertBases: convertBases,
+    calcCache: calcCache
   };
 
   function init() {
@@ -691,6 +693,7 @@
     TP3: 'Trabajo Práctico 3',
     TP4: 'Trabajo Práctico 4',
     LECTURAS: 'Lecturas de los Módulos 3 y 4',
+    LECTURAS_ARQ: 'Práctica propia sobre las lecturas (M1 a M4)',
     REPASO_STUDOCU: 'Studocu · Repaso',
     INTEGRAL_STUDOCU: 'Studocu · Examen integral',
     STUDOCU_BD_P2: 'Studocu/Daypo · BD1 Segundo parcial (2024)',
@@ -1463,9 +1466,12 @@
         { key: 'ia_search', name: 'Grafo de Búsqueda Espacial A* 3D' },
         { key: 'ia_peas', name: 'Agente Racional Autónomo & Radar PEAS 3D' }
       ];
+    } else if (sub.id === 'arq') {
+      models = [{ key: 'arq_vonneumann', name: 'Arquitectura de Von Neumann 3D' }];
     }
 
     select.innerHTML = models.map(m => `<option value="${m.key}">${m.name}</option>`).join('');
+    if (!models.length) return;
     select.value = models[0].key;
     state.current3DModel = models[0].key;
 
@@ -1565,7 +1571,53 @@
           <div id="lifecycleOutput" style="margin-top: 1rem; background: rgba(15,23,42,0.8); padding: 1rem; border-radius: 8px; border: 1px solid var(--border); display: none;"></div>
         </div>
       `;
+    } else if (sub.id === 'arq') {
+      const inp = 'width: 100%; padding: 0.5rem; background: var(--bg-primary); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px;';
+      const out = 'margin-top: 1rem; background: rgba(15,23,42,0.8); padding: 1rem; border-radius: 8px; border: 1px solid var(--border); line-height: 1.8;';
+      container.innerHTML = `
+        <div class="card">
+          <h3 style="color: var(--accent); margin-bottom: 0.5rem;">🔢 Conversor de bases, BCD y complemento a 2</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Escribí un entero decimal (de −128 a 65535):</p>
+          <input id="arqNum" type="number" value="45" oninput="App.convertBases()" style="${inp}" />
+          <div id="arqNumOut" style="${out}"></div>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--accent); margin-bottom: 0.5rem;">⚡ Tiempo medio de acceso con caché</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+            <label style="font-size: 0.85rem;">Tasa de fallos (%)<input id="arqTf" type="number" value="5" oninput="App.calcCache()" style="${inp}" /></label>
+            <label style="font-size: 0.85rem;">Tiempo de acierto (ns)<input id="arqTe" type="number" value="2" oninput="App.calcCache()" style="${inp}" /></label>
+            <label style="font-size: 0.85rem;">Tiempo de fallo (ns)<input id="arqTm" type="number" value="100" oninput="App.calcCache()" style="${inp}" /></label>
+          </div>
+          <div id="arqCacheOut" style="${out}"></div>
+        </div>
+      `;
+      convertBases();
+      calcCache();
     }
+  }
+
+  function convertBases() {
+    const out = document.getElementById('arqNumOut');
+    const n = Number(document.getElementById('arqNum').value);
+    if (!Number.isInteger(n) || n < -128 || n > 65535) { out.innerText = 'Ingresá un entero entre −128 y 65535.'; return; }
+    const pad = v => v.toString(2).padStart(4, '0');
+    const row = (a, b) => `<div><strong>${a}:</strong> <code>${b}</code></div>`;
+    let html = '';
+    if (n >= 0) {
+      const ds = String(n).split('').map(Number);
+      html += row('Binario', n.toString(2)) + row('Octal', n.toString(8)) + row('Hexadecimal', n.toString(16).toUpperCase());
+      html += row('BCD 8421', ds.map(pad).join(' ')) + row('BCD exceso 3', ds.map(d => pad(d + 3)).join(' '));
+      html += row('BCD Aiken (2421)', ds.map(d => pad(d < 5 ? d : 15 - (9 - d))).join(' '));
+    }
+    html += row('Complemento a 2 (8 bits)', n <= 127 ? ((n + 256) % 256).toString(2).padStart(8, '0') : 'fuera de rango (−128 a 127)');
+    out.innerHTML = html;
+  }
+
+  function calcCache() {
+    const v = id => Number(document.getElementById(id).value);
+    const tf = v('arqTf') / 100, te = v('arqTe'), tm = v('arqTm');
+    document.getElementById('arqCacheOut').innerHTML = (tf < 0 || tf > 1) ? 'La tasa debe estar entre 0 y 100 %.'
+      : `t<sub>m</sub> = ${tf} × ${tm} + ${(1 - tf).toFixed(3)} × ${te} = <strong>${(tf * tm + (1 - tf) * te).toFixed(2)} ns</strong>`;
   }
 
   function runAlgebraOperation(op) {

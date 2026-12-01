@@ -93446,5 +93446,6541 @@ window.STUDY_SYSTEM_DATA = {
         "material": "M3 L3 · Complemento — Reposo ≈ −70 mV; con suficientes excitaciones se supera el umbral de disparo de −45 mV y se genera el impulso."
       }
     ]
+  },
+  "arq": {
+    "id": "arq",
+    "name": "Arquitectura del Computador",
+    "code": "AC-1",
+    "icon": "🖥️",
+    "color": "#f59e0b",
+    "accentGlow": "rgba(245, 158, 11, 0.25)",
+    "university": "Universidad Siglo 21",
+    "career": "Lic. en Informática",
+    "badge": "Módulos 1 a 4 • 119 Preguntas • 7 Ejercicios • 1 Modelo 3D",
+    "description": "Los 4 módulos para el final: sistemas de numeración y codificación, circuitos digitales, Von Neumann y memorias; motherboard, interfaces, buses y E/S; microprocesador, unidad de control, caché y RISC vs. CISC; sistemas de archivo, almacenamiento masivo, conversión analógica/digital y dispositivos de audio y video.",
+    "stats": {
+      "modules": 4,
+      "lectures": 16,
+      "questions": 119,
+      "flashcards": 48,
+      "cases": 7,
+      "models3d": 1
+    },
+    "modules": [
+      {
+        "id": "M1",
+        "name": "Módulo 1: Sistemas de numeración, circuitos digitales, arquitectura clásica y memorias",
+        "lectures": [
+          {
+            "id": "L1",
+            "title": "Lectura 1: Sistemas de numeración y codificación",
+            "summary": "Cómo se representan números y caracteres dentro de una computadora: bases decimal, binaria, octal y hexadecimal, bit/nibble/byte, ASCII, Unicode y códigos BCD.",
+            "detail": [
+              {
+                "title": "1. Caso de apertura: Mars Climate Orbiter",
+                "points": [
+                  "La sonda (lanzada el 11/12/1998, perdida el 23/9/1999) se destruyó porque una parte del sistema trabajaba en <b>kilómetros</b> (Jet Propulsion Laboratory) y otra en <b>pies y millas</b> (Lockheed Martin), y la NASA no verificó la conversión. Costo: unos <b>125 millones de dólares</b>.",
+                  "Moraleja: <b>los sistemas de representación tienen que ser compatibles</b> y las conversiones, verificadas."
+                ]
+              },
+              {
+                "title": "2. Sistemas posicionales",
+                "points": [
+                  "En un sistema <b>posicional</b> cada dígito vale según su posición: valor = dígito × base<sup>posición</sup> (las posiciones se cuentan desde 0, de derecha a izquierda).",
+                  "<table class=\"enum-table wide\"><tr><th>Sistema</th><th>Base</th><th>Símbolos</th><th>Comentario</th></tr><tr><td class=\"t\">Binario</td><td>2</td><td>0 y 1</td><td>Es el que usa la electrónica: prendido/apagado</td></tr><tr><td class=\"t\">Octal</td><td>8</td><td>0 a 7</td><td>El 8 decimal se escribe 10</td></tr><tr><td class=\"t\">Decimal</td><td>10</td><td>0 a 9</td><td>El natural para las personas</td></tr><tr><td class=\"t\">Hexadecimal</td><td>16</td><td>0 a 9 y A a F</td><td>Comprime la información</td></tr></table>",
+                  "<b>Regla general:</b> cuantos más símbolos tiene el sistema, <b>menos dígitos</b> hacen falta para escribir el mismo número. Ejemplo: 566770<sub>10</sub> (6 dígitos) = 10001010010111110010<sub>2</sub> (20 dígitos) = 8A5F2<sub>16</sub> (5 dígitos).",
+                  "<b>¿Por qué binario?</b> Porque un circuito distingue con facilidad dos estados físicos (presencia o ausencia de señal)."
+                ]
+              },
+              {
+                "title": "3. Conversiones (procedimiento)",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Conversión</th><th>Cómo se hace</th></tr><tr><td class=\"t\">Cualquier base → decimal</td><td>Sumar dígito × base<sup>posición</sup>. Ej.: 1101<sub>2</sub> = 8+4+0+1 = 13</td></tr><tr><td class=\"t\">Decimal → otra base</td><td>Dividir sucesivamente por la base y leer los restos de abajo hacia arriba. Ej.: 13 → 1101<sub>2</sub></td></tr><tr><td class=\"t\">Binario → hexadecimal</td><td>Agrupar de a 4 bits desde la derecha. Ej.: 1010 1111<sub>2</sub> = AF<sub>16</sub></td></tr><tr><td class=\"t\">Binario → octal</td><td>Agrupar de a 3 bits desde la derecha. Ej.: 101 111<sub>2</sub> = 57<sub>8</sub></td></tr></table>"
+                ]
+              },
+              {
+                "title": "4. Bit, nibble, byte y codificación",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><td class=\"t\">Bit</td><td><i>binary digit</i>. Mínima unidad de información: 0 o 1</td></tr><tr><td class=\"t\">Nibble</td><td>4 bits (medio byte). Alcanza para un dígito decimal (0000 a 1001) o uno hexadecimal</td></tr><tr><td class=\"t\">Byte</td><td>8 bits (u octeto). Representa 2<sup>8</sup> = 256 valores</td></tr></table>",
+                  "<b>Codificar</b> es asignar una combinación binaria a cada carácter. Con <i>n</i> bits se representan <b>2<sup>n</sup></b> símbolos distintos."
+                ]
+              },
+              {
+                "title": "5. Códigos alfanuméricos",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Código</th><th>Bits</th><th>Capacidad</th><th>Detalle</th></tr><tr><td class=\"t\">ASCII</td><td>7 bits</td><td>128</td><td>Alfabeto inglés, dígitos, símbolos y 33 caracteres de control</td></tr><tr><td class=\"t\">ASCII extendido</td><td>8 bits</td><td>256</td><td>Agrega 1 bit</td></tr><tr><td class=\"t\">Unicode</td><td>hasta 32 bits</td><td>más de 50.000 símbolos</td><td>Todos los alfabetos. Formatos: UTF-8, UTF-16 y UTF-32</td></tr></table>"
+                ]
+              },
+              {
+                "title": "6. Códigos decimales ponderados: BCD",
+                "points": [
+                  "Codifican <b>cada dígito decimal por separado</b> en un bloque de 4 bits. Son <i>ponderados</i> porque cada posición del bloque tiene un peso.",
+                  "<table class=\"enum-table wide\"><tr><th>Variante</th><th>Pesos</th><th>Regla</th><th>El 15</th></tr><tr><td class=\"t\">BCD natural</td><td>8421</td><td>Cada dígito en binario puro</td><td>0001&nbsp;0101</td></tr><tr><td class=\"t\">BCD exceso 3</td><td>—</td><td>BCD natural + 3 (0011) a cada cifra</td><td>0100&nbsp;1000</td></tr><tr><td class=\"t\">BCD Aiken</td><td>2421</td><td>Del 0 al 4 igual que el natural; del 5 al 9 se invierten los bits del complemento a 9</td><td>0001&nbsp;1011</td></tr></table>",
+                  "Para comparar: 15 en <b>binario puro</b> es 0000 1111.",
+                  "<b>Aiken paso a paso con el 5:</b> complemento a 9 → 9 − 5 = 4 → 0100 → invertir → <b>1011</b> (2+0+2+1 = 5).",
+                  "Para qué sirven: <b>simplificar las operaciones</b> con números decimales dentro del procesamiento digital."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Sistema posicional",
+                "def": "Sistema donde el valor de cada dígito depende de su posición (potencias de la base)."
+              },
+              {
+                "term": "Bit",
+                "def": "Dígito binario; mínima unidad de información."
+              },
+              {
+                "term": "Nibble",
+                "def": "Grupo de 4 bits."
+              },
+              {
+                "term": "Byte",
+                "def": "Grupo de 8 bits; 256 combinaciones."
+              },
+              {
+                "term": "Codificación",
+                "def": "Asignación de una combinación binaria a cada carácter."
+              },
+              {
+                "term": "BCD",
+                "def": "Código que representa cada dígito decimal con 4 bits."
+              }
+            ],
+            "exam_traps": [
+              "ASCII estándar usa <b>7 bits (128)</b>; el de <b>8 bits (256)</b> es el <b>extendido</b>.",
+              "BCD no es lo mismo que binario puro: 15 es 00001111 en binario y <b>00010101</b> en BCD 8421.",
+              "Exceso 3 <b>suma 3 a cada dígito</b>, no al número completo.",
+              "La lectura dice que 566770 en hexadecimal ocupa 4 bytes; son 5 dígitos hexadecimales (20 bits), que entran en 3 bytes. Si te lo preguntan tal cual, la lectura responde 4."
+            ]
+          },
+          {
+            "id": "L2",
+            "title": "Lectura 2: Circuitos digitales",
+            "summary": "Del transistor al circuito integrado, las compuertas lógicas y la diferencia entre circuitos combinacionales y secuenciales (flip-flops, registros, celda RAM).",
+            "detail": [
+              {
+                "title": "1. Circuito integrado y Ley de Moore",
+                "points": [
+                  "Miles de transistores sueltos eran imposibles de conectar a mano. La solución: fabricar <b>todo el circuito en una única pieza de semiconductor</b>.",
+                  "Lo idearon casi a la vez <b>Jack Kilby</b> (Texas Instruments, 1958) y <b>Robert Noyce</b> (Fairchild, 1959). La primera patente concedida fue la de Noyce (25/4/1961). Kilby ganó el Nobel de Física en 2000. Intel se fundó en 1968.",
+                  "<b>Ley de Moore</b> (1965): la cantidad de transistores por circuito integrado <b>se duplica cada dos años</b>."
+                ]
+              },
+              {
+                "title": "2. Conmutadores y compuertas",
+                "points": [
+                  "Un conmutador electrónico tiene una <b>señal de control</b> (entrada) que regula el paso de una <b>señal de dato</b> (salida). Varios conmutadores forman un <b>circuito de conmutación</b>, cuyo fundamento es el <b>Álgebra de Boole</b>.",
+                  "<b>0 = contacto abierto, 1 = contacto cerrado.</b> De esa asociación viene el nombre «compuertas»."
+                ]
+              },
+              {
+                "title": "3. Tablas de verdad",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Compuerta</th><th>Qué hace</th><th>Expresión</th></tr><tr><td class=\"t\">IF / buffer</td><td>Salida = entrada</td><td>A</td></tr><tr><td class=\"t\">NOT</td><td>Invierte la entrada</td><td>Ā</td></tr><tr><td class=\"t\">AND</td><td>Multiplica: da 1 solo si todas las entradas son 1</td><td>A·B</td></tr><tr><td class=\"t\">OR</td><td>Suma: da 1 si alguna entrada es 1</td><td>A+B</td></tr><tr><td class=\"t\">XOR</td><td>Da 1 si las entradas son distintas</td><td>A⊕B</td></tr><tr><td class=\"t\">NAND</td><td>AND + NOT: da 0 solo si todas son 1</td><td>negado de A·B</td></tr><tr><td class=\"t\">NOR</td><td>OR + NOT: da 1 solo si todas son 0</td><td>negado de A+B</td></tr></table>",
+                  "<table class=\"enum-table wide\"><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th><th>NOR</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></table>"
+                ]
+              },
+              {
+                "title": "4. Circuitos combinacionales",
+                "points": [
+                  "La salida depende <b>únicamente de las entradas actuales</b>; no tienen memoria.",
+                  "<b>Ejemplo de las alarmas</b> (L = luz, C = calor, S = sonido; salidas: Policía, Bomberos, Rescate): L → Policía; C → Bomberos; S → Rescate; CS y LC → Bomberos; LS → Policía; LCS → los tres.",
+                  "<table class=\"enum-table wide\"><tr><th>L</th><th>C</th><th>S</th><th>Policía</th><th>Bomberos</th><th>Rescate</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>"
+                ]
+              },
+              {
+                "title": "5. Circuitos secuenciales",
+                "points": [
+                  "La salida depende de las entradas actuales <b>y de la evolución anterior</b>: tienen memoria.",
+                  "<table class=\"enum-table wide\"><tr><td class=\"t\">Sincrónicos</td><td>Usan flip-flops y cambian solo en instantes discretos marcados por los <b>pulsos de reloj</b></td></tr><tr><td class=\"t\">Asincrónicos</td><td>Pueden cambiar en cualquier instante, según el orden en que cambian las entradas. Tienden a ser <b>inestables</b> y casi no se usan en computación</td></tr></table>",
+                  "<b>Flip-flop RS sincrónico</b> (dos NAND básicas más dos NAND de control): solo reacciona cuando el pulso de reloj CP vale 1.",
+                  "<table class=\"enum-table wide\"><tr><th>CP</th><th>S</th><th>R</th><th>Resultado</th></tr><tr><td>0</td><td>x</td><td>x</td><td>No cambia</td></tr><tr><td>1</td><td>0</td><td>0</td><td>No cambia (mantiene)</td></tr><tr><td>1</td><td>0</td><td>1</td><td>CLEAR: Q = 0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>SET: Q = 1</td></tr><tr><td>1</td><td>1</td><td>1</td><td><b>Prohibido</b>: indeterminado</td></tr></table>"
+                ]
+              },
+              {
+                "title": "6. Registros y celda RAM",
+                "points": [
+                  "<b>Registro:</b> función digital que retiene información temporalmente; está formado por uno o más biestables. Es <b>la memoria más rápida</b>.",
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Función</th></tr><tr><td class=\"t\">Paralelo-paralelo</td><td>Transfieren información</td></tr><tr><td class=\"t\">Contadores</td><td>Cuentan eventos</td></tr><tr><td class=\"t\">De desplazamiento</td><td>Permiten operaciones aritméticas desplazando bits</td></tr></table>",
+                  "Una RAM de <i>m</i> palabras de <i>n</i> bits tiene <b>m × n celdas</b>. La celda de 1 bit tiene tres entradas (dato, selección, lectura/escritura) y una salida."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Circuito integrado",
+                "def": "Circuito completo fabricado en una sola pieza de semiconductor."
+              },
+              {
+                "term": "Ley de Moore",
+                "def": "La cantidad de transistores por CI se duplica cada dos años."
+              },
+              {
+                "term": "Compuerta lógica",
+                "def": "Circuito que implementa una operación booleana."
+              },
+              {
+                "term": "Circuito combinacional",
+                "def": "Su salida depende solo de las entradas actuales."
+              },
+              {
+                "term": "Circuito secuencial",
+                "def": "Su salida depende además del estado anterior."
+              },
+              {
+                "term": "Flip-flop",
+                "def": "Elemento de almacenamiento de 1 bit gobernado por reloj."
+              }
+            ],
+            "exam_traps": [
+              "Combinacional = <b>sin memoria</b>; secuencial = <b>con memoria</b>.",
+              "Con S=0, R=0 y CP=1 el flip-flop <b>mantiene</b> su estado; el estado prohibido es <b>S=1, R=1</b>.",
+              "XOR da 1 cuando las entradas son <b>distintas</b>; OR da 1 también con las dos en 1.",
+              "La primera patente <b>concedida</b> fue la de Noyce, aunque Kilby la <b>solicitó</b> antes."
+            ]
+          },
+          {
+            "id": "L3",
+            "title": "Lectura 3: Arquitectura clásica de un computador",
+            "summary": "El modelo de Von Neumann (programa almacenado), sus unidades funcionales, el ciclo básico de instrucción y la estructura de una computadora.",
+            "detail": [
+              {
+                "title": "1. Von Neumann y los autómatas",
+                "points": [
+                  "Los autómatas anteriores hacían <b>una sola tarea</b>: para cambiarla había que recalibrarlos o construir otro. Un avance intermedio fue el <b>regulador centrífugo de James Watt</b>, que mantenía estable la velocidad de un motor de vapor.",
+                  "Von Neumann participó en <b>ENIAC</b> (con Eckert y Mauchly), de cuyas limitaciones nació el diseño de <b>EDVAC</b>. En los años 50 construyó la <b>IAS</b>, base de la computadora actual.",
+                  "<b>Idea central: el programa almacenado.</b> Datos e instrucciones se guardan en la misma memoria, así que para cambiar la tarea se cambia el <b>programa</b> y no el hardware."
+                ]
+              },
+              {
+                "title": "2. Las cuatro partes",
+                "points": [
+                  "<svg viewBox=\"0 0 560 190\" style=\"max-width:560px;width:100%;display:block;margin:6px auto\" font-family=\"Segoe UI, Arial, sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect x=\"210\" y=\"10\" width=\"150\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"285.0\" y=\"29.05\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">Memoria</text><text x=\"285.0\" y=\"44.05\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">(datos + programa)</text><rect x=\"140\" y=\"90\" width=\"130\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"205.0\" y=\"109.05\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">Unidad de</text><text x=\"205.0\" y=\"124.05\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">control (UC)</text><rect x=\"300\" y=\"90\" width=\"130\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"365.0\" y=\"116.55\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">ALU</text><rect x=\"5\" y=\"90\" width=\"90\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"50.0\" y=\"116.55\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">Entrada</text><rect x=\"465\" y=\"90\" width=\"90\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"510.0\" y=\"116.55\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">Salida</text><line x1=\"250\" y1=\"54\" x2=\"215\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/><line x1=\"325\" y1=\"54\" x2=\"355\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/><line x1=\"270\" y1=\"112\" x2=\"300\" y2=\"112\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\" marker-start=\"url(#ar)\"/><line x1=\"95\" y1=\"112\" x2=\"140\" y2=\"112\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"430\" y1=\"112\" x2=\"465\" y2=\"112\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><rect x=\"128\" y=\"80\" width=\"314\" height=\"64\" rx=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-dasharray=\"5 4\"/><text x=\"285\" y=\"162\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">CPU</text></svg>",
+                  "<table class=\"enum-table wide\"><tr><th>Unidad funcional</th><th>Función</th></tr><tr><td class=\"t\">Memoria</td><td>Guarda datos e instrucciones</td></tr><tr><td class=\"t\">ALU</td><td>Realiza operaciones aritméticas y lógicas</td></tr><tr><td class=\"t\">Unidad de control</td><td>Decodifica instrucciones y coordina al resto</td></tr><tr><td class=\"t\">Entrada/Salida</td><td>Comunica con el exterior</td></tr></table>",
+                  "Se llaman <b>unidades funcionales</b> porque funcionan de forma independiente y entregan su salida a la siguiente."
+                ]
+              },
+              {
+                "title": "3. Secuencia básica de operación",
+                "points": [
+                  "<ol class=\"enum\"><li>Se enciende la computadora.</li><li>Se busca la instrucción en la dirección que indica el <b>contador de programa (PC)</b> y se guarda en el <b>registro de instrucción (IR)</b>.</li><li>El PC se incrementa según la longitud de la instrucción.</li><li>La UC <b>decodifica</b> la instrucción.</li><li>Se <b>ejecuta</b>. Puede modificar el PC (saltos), lo que permite repetir y tomar decisiones.</li><li>Vuelve al paso 2.</li></ol>"
+                ]
+              },
+              {
+                "title": "4. CPU",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Unidad</th><th>Qué hace</th></tr><tr><td class=\"t\">Prebúsqueda</td><td>Se conecta con la memoria principal, trae datos e instrucciones y los encola</td></tr><tr><td class=\"t\">Decodificación</td><td>Convierte instrucciones a <b>microcódigo</b></td></tr><tr><td class=\"t\">Ejecución</td><td>Ejecuta; contiene la <b>ALU</b></td></tr></table>",
+                  "Un <b>microprocesador</b> es una CPU compleja. La longitud de palabra actual es de <b>64 bits</b>."
+                ]
+              },
+              {
+                "title": "5. Entrada/salida, memoria y buses",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Ejemplos</th></tr><tr><td class=\"t\">Entrada</td><td>Teclado, mouse, micrófono</td></tr><tr><td class=\"t\">Salida</td><td>Monitor, impresora, parlantes</td></tr><tr><td class=\"t\">Entrada/salida</td><td>Pantalla táctil, disco rígido, disco flash, placa de red</td></tr></table>",
+                  "La <b>memoria principal</b> (también central, interna o de trabajo) es de semiconductores y le da a la CPU instrucciones y datos.",
+                  "Los <b>buses</b> interconectan las unidades y son de tres tipos: <b>datos, direcciones y control</b>."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Programa almacenado",
+                "def": "Instrucciones y datos conviven en la misma memoria."
+              },
+              {
+                "term": "ALU",
+                "def": "Unidad aritmético-lógica."
+              },
+              {
+                "term": "Unidad de control",
+                "def": "Decodifica y coordina."
+              },
+              {
+                "term": "Contador de programa (PC)",
+                "def": "Dirección de la próxima instrucción."
+              },
+              {
+                "term": "Registro de instrucción (IR)",
+                "def": "Instrucción en curso."
+              }
+            ],
+            "exam_traps": [
+              "Las cuatro partes son <b>memoria, ALU, UC y E/S</b>.",
+              "El PC apunta a la <b>próxima</b> instrucción; el IR contiene la <b>actual</b>.",
+              "En Von Neumann <b>no hay que tocar el hardware</b> para cambiar la tarea.",
+              "El disco rígido y la placa de red son de <b>entrada y salida</b>."
+            ]
+          },
+          {
+            "id": "L4",
+            "title": "Lectura 4: Memorias",
+            "summary": "Unidades de capacidad y velocidad, jerarquía de memorias y tipos: ROM, EEPROM, Flash, SRAM, DRAM, SDRAM, DDR y caché.",
+            "detail": [
+              {
+                "title": "1. Caso de apertura: Y2K",
+                "points": [
+                  "Como la memoria era carísima, muchos programas guardaban el <b>año con dos dígitos</b>. Al pasar de 99 a 00 podían interpretarlo mal (el «bug del 2000»). Muestra cómo una limitación de hardware condiciona el software."
+                ]
+              },
+              {
+                "title": "2. Capacidad",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Unidad</th><th>Potencia</th><th>Equivale a</th></tr><tr><td class=\"t\">KB</td><td>2<sup>10</sup></td><td>1.024 bytes</td></tr><tr><td class=\"t\">MB</td><td>2<sup>20</sup></td><td>1.048.576 bytes</td></tr><tr><td class=\"t\">GB</td><td>2<sup>30</sup></td><td>1.073.741.824 bytes</td></tr><tr><td class=\"t\">TB</td><td>2<sup>40</sup></td><td>1.099.511.627.776 bytes</td></tr></table>",
+                  "Los prefijos kilo, mega, etc. son <b>decimales</b>. Para evitar la confusión, la <b>IEC propuso en 1998</b> los binarios: <b>kibibyte (KiB)</b> = 1024 bytes. En 1 TB la diferencia es de casi <b>100 GB</b>."
+                ]
+              },
+              {
+                "title": "3. Velocidad",
+                "points": [
+                  "Memorias y procesadores son circuitos <b>secuenciales sincrónicos</b>: trabajan al ritmo de un reloj. La <b>frecuencia</b> (Hz = ciclos por segundo) es la inversa del período: f = 1/T.",
+                  "1 kHz = 10<sup>3</sup> Hz; 1 MHz = 10<sup>6</sup> Hz; 1 GHz = 10<sup>9</sup> Hz. Acá sí son múltiplos de <b>1000</b>."
+                ]
+              },
+              {
+                "title": "4. Criterios de jerarquía",
+                "points": [
+                  "Las memorias se ordenan por tres factores: <b>permanencia de los datos, velocidad de acceso y costo</b>."
+                ]
+              },
+              {
+                "title": "5. Memorias no volátiles",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Características</th></tr><tr><td class=\"t\">ROM</td><td>Solo lectura. Forma parte de los dispositivos lógicos programables (PLD). Contiene <b>firmware</b> (software metido en el hardware), como la BIOS</td></tr><tr><td class=\"t\">EEPROM</td><td>Programable y <b>borrable eléctricamente</b>, palabra por palabra (1983). Sin luz UV; 5 V alcanzan; borrado total ≈ 10 ms; ≈ 1000 reescrituras</td></tr><tr><td class=\"t\">Flash</td><td>Deriva de la EEPROM (<b>Toshiba, 1984</b>). Más rápida, barata y densa. Borra y programa en una operación. Cantidad de escrituras <b>limitada</b></td></tr></table>"
+                ]
+              },
+              {
+                "title": "6. Memorias volátiles (RAM)",
+                "points": [
+                  "La <b>RAM</b> (acceso aleatorio) pierde los datos sin energía. Es la memoria principal.",
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Características</th></tr><tr><td class=\"t\">SRAM</td><td>Estática. De <b>transistores</b>; no necesita recarga. Rapidísima y costosa</td></tr><tr><td class=\"t\">DRAM</td><td>Dinámica. De <b>capacitores</b>; necesita recarga constante. Barata y más lenta. <b>Asíncrona</b></td></tr><tr><td class=\"t\">SDRAM</td><td>Dinámica <b>sincrónica</b>: va al ritmo del procesador. 168 contactos. Mayor consumo</td></tr><tr><td class=\"t\">DDR</td><td><b>Doble tasa de transferencia</b>. DDR: 184 pines, 2,5 V · DDR2: 240 pines, 1,8 V · DDR3: 240 pines, 1,5 V (muesca distinta: incompatibles entre sí)</td></tr></table>",
+                  "<table class=\"enum-table wide\"><tr><th>Estándar</th><th>Módulo</th><th>Reloj E/S</th><th>Transferencias/s</th><th>Máximo</th></tr><tr><td class=\"t\">DDR400</td><td>PC3200</td><td>200 MHz</td><td>400 millones</td><td>3.200 MiB/s</td></tr><tr><td class=\"t\">DDR2-800</td><td>PC2-6400</td><td>400 MHz</td><td>800 millones</td><td>6.400 MiB/s</td></tr><tr><td class=\"t\">DDR3-1600</td><td>PC3-12800</td><td>800 MHz</td><td>1.600 millones</td><td>12.800 MiB/s</td></tr></table>",
+                  "<b>Regla para recordar:</b> transferencias = reloj × 2; y máximo = transferencias × 8 bytes (DDR400: 400 M × 8 = 3.200)."
+                ]
+              },
+              {
+                "title": "7. Caché de disco",
+                "points": [
+                  "Guarda temporalmente datos muy consultados para servirlos más rápido que desde el disco. Tamaños habituales: <b>16, 32 y 64 MB</b>.",
+                  "Recorrido de los datos: disco ↔ RAM ↔ caché ↔ CPU."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Frecuencia",
+                "def": "Ciclos por segundo; se mide en Hz."
+              },
+              {
+                "term": "Firmware",
+                "def": "Software grabado físicamente en hardware."
+              },
+              {
+                "term": "Volátil",
+                "def": "Pierde el contenido sin energía."
+              },
+              {
+                "term": "SRAM / DRAM",
+                "def": "Con transistores, sin recarga / con capacitores, con recarga."
+              },
+              {
+                "term": "DDR",
+                "def": "Transfiere dos veces por ciclo de reloj."
+              },
+              {
+                "term": "Kibibyte",
+                "def": "1024 bytes (prefijo binario IEC)."
+              }
+            ],
+            "exam_traps": [
+              "1 KB = <b>1024</b> bytes, pero 1 kHz = <b>1000</b> Hz.",
+              "SRAM: <b>transistores</b>, rápida y cara. DRAM: <b>capacitores</b>, barata y necesita refresco.",
+              "DDR2 y DDR3 tienen <b>240 pines las dos</b> y aun así son incompatibles (muesca y voltaje).",
+              "Los factores de jerarquía son <b>permanencia, velocidad y costo</b>.",
+              "La EEPROM se borra <b>eléctricamente</b>; no necesita luz ultravioleta."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M2",
+        "name": "Módulo 2: Motherboard, interfaces, buses y entrada/salida",
+        "lectures": [
+          {
+            "id": "L1",
+            "title": "Lectura 1: Funciones y componentes de la motherboard",
+            "summary": "Qué es la placa madre, cómo evolucionó y qué hacen el chipset, el clock, la BIOS, los zócalos y los dispositivos on-board.",
+            "detail": [
+              {
+                "title": "1. Evolución",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Placa</th><th>Año</th><th>Detalle</th></tr><tr><td class=\"t\">MYCRO 1</td><td>1975</td><td>Norsk Data, la primera</td></tr><tr><td class=\"t\">KIM-1</td><td>1976</td><td>MOS Technology</td></tr><tr><td class=\"t\">XT</td><td>1981</td><td>IBM</td></tr><tr><td class=\"t\">AT</td><td>—</td><td>Estándar IBM PC-AT, del 80286 a los primeros Pentium II</td></tr><tr><td class=\"t\">ATX</td><td>1996</td><td>Promovida por Intel</td></tr></table>",
+                  "Las ranuras pasaron de <b>ISA</b> a <b>PCI</b> (video, red, sonido, módem) y luego a <b>AGP</b> (solo video). También apareció el <b>USB</b>."
+                ]
+              },
+              {
+                "title": "2. Qué es",
+                "points": [
+                  "La <b>motherboard</b> interconecta procesador, memoria RAM e interfaces de E/S. Es una <b>PCB</b> (placa de circuito impreso) de varias capas: cada una tiene interconexiones o buses y se separan con material aislante.",
+                  "Su organización responde al modelo de <b>Von Neumann</b>."
+                ]
+              },
+              {
+                "title": "3. Chipset",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Puente</th><th>Función</th></tr><tr><td class=\"t\">Northbridge</td><td>Se comunica con la <b>CPU, la memoria, la interfaz gráfica y el southbridge</b>. Hace muchos cálculos, por eso lleva disipador</td></tr><tr><td class=\"t\">Southbridge</td><td>Interconecta los demás buses (por ejemplo <b>USB</b>) y controla la función de <b>DMA</b></td></tr></table>",
+                  "Los nombres vienen de su <b>ubicación física</b>. Algunos procesadores ya incluyen las funciones del northbridge. El enlace entre ambos se mide en <b>MT/s</b> (millones de transferencias por segundo)."
+                ]
+              },
+              {
+                "title": "4. Clock",
+                "points": [
+                  "Marca el paso de los componentes <b>síncronos</b>. Usa un <b>cristal de cuarzo</b> que vibra a frecuencia constante. Una PC de 3 GHz oscila 3.000.000.000 de veces por segundo.",
+                  "1 Hz = un evento por segundo. <b>Período</b> = tiempo entre dos puntos equivalentes de la oscilación."
+                ]
+              },
+              {
+                "title": "5. BIOS",
+                "points": [
+                  "<b>Basic Input/Output System</b>: firmware que es <b>lo primero que se ejecuta</b> al encender. Prueba el hardware y da paso al arranque del sistema operativo.",
+                  "Originalmente estaba en ROM. Hoy es configurable: las configuraciones se guardan en una memoria <b>CMOS alimentada por batería</b>.",
+                  "<b>Tareas:</b><ol class=\"enum\"><li>Autorrevisión: versión de la BIOS y datos del procesador.</li><li>Revisar la RAM (cantidad e integridad).</li><li>Detectar hardware (teclado, mouse, video, discos).</li><li>Activar otras BIOS, como la de video.</li><li>Cargar configuraciones guardadas (fecha y hora).</li><li>Definir la unidad de arranque y buscar el sistema operativo.</li></ol>"
+                ]
+              },
+              {
+                "title": "6. Zócalos y on-board",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><td class=\"t\">Zócalos (slots)</td><td>Permiten <b>cambiar o ampliar</b> procesador, memoria y placas sin un técnico especializado</td></tr><tr><td class=\"t\">On-board</td><td>Componentes <b>soldados</b>: ahorran costo y aumentan la velocidad, pero son difíciles de reemplazar o actualizar</td></tr></table>",
+                  "Hay diseños según el uso: placas de servidor (varios procesadores, muchos zócalos de memoria) o de smartphone (con circuitos de comunicación)."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Motherboard",
+                "def": "Placa que interconecta todos los componentes."
+              },
+              {
+                "term": "Chipset",
+                "def": "Northbridge + southbridge."
+              },
+              {
+                "term": "Clock",
+                "def": "Reloj que sincroniza los componentes."
+              },
+              {
+                "term": "BIOS",
+                "def": "Firmware de arranque."
+              },
+              {
+                "term": "CMOS",
+                "def": "Memoria con batería que guarda la configuración."
+              },
+              {
+                "term": "On-board",
+                "def": "Componente soldado a la placa."
+              }
+            ],
+            "exam_traps": [
+              "<b>Norte</b>: CPU, memoria y video. <b>Sur</b>: USB, DMA y demás buses.",
+              "La <b>BIOS</b> es el programa; la <b>CMOS</b> guarda su configuración gracias a la batería.",
+              "La «velocidad» del procesador es en realidad una <b>frecuencia</b>.",
+              "On-board ahorra costo, pero pierde <b>intercambiabilidad</b>."
+            ]
+          },
+          {
+            "id": "L2",
+            "title": "Lectura 2: Conexión con el exterior (interfaces)",
+            "summary": "Interfaces paralelas (IDE/ATA, SCSI, Centronics) y serie (RS-232, SATA, SAS, USB): características, velocidades y diferencias.",
+            "detail": [
+              {
+                "title": "1. Paralelo vs. serie",
+                "points": [
+                  "Una <b>interfaz</b> o puerto conecta dispositivos externos a la motherboard usando un protocolo que resuelve diferencias de velocidad y configuración.",
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Cómo transmite</th><th>Ejemplos</th></tr><tr><td class=\"t\">Paralela</td><td>Varias líneas de datos a la vez</td><td>IDE/ATA, SCSI, Centronics</td></tr><tr><td class=\"t\">Serie</td><td>Un solo canal, bit a bit</td><td>RS-232, SATA, SAS, USB</td></tr></table>"
+                ]
+              },
+              {
+                "title": "2. Interfaces paralelas",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Interfaz</th><th>Características</th></tr><tr><td class=\"t\">IDE / ATA</td><td>El control está <b>integrado en el disco</b>. Cable plano. Hasta <b>2 dispositivos por bus: maestro y esclavo</b>, que se configuran con <b>jumpers</b>. Empezó en 4 Mbps; Ultra DMA llega a 133–167 MB/s</td></tr><tr><td class=\"t\">SCSI</td><td>Define bus, líneas y protocolo propios. Sus comandos <b>liberan a la CPU</b> (por ejemplo, el formateo). Usado en servidores, estaciones de trabajo y <b>RAID</b>. De 5 MB/s (SCSI-2) a 320 MB/s (Ultra320); hasta 16 dispositivos</td></tr><tr><td class=\"t\">Centronics</td><td>Puerto paralelo con <b>8 líneas de datos</b> y conector <b>DB-25</b>; usado para impresoras. Versiones: <b>SPP, PS/2, EPP y ECP</b>. Cayó en desuso por el USB</td></tr></table>"
+                ]
+              },
+              {
+                "title": "3. RS-232",
+                "points": [
+                  "Década de 1960. Conecta un <b>DTE</b> (terminal de datos, como la computadora) con un <b>DCE</b> (equipo de comunicación, como el módem). Topología <b>punto a punto</b>. Conectores de 25 o 9 pines.",
+                  "Norma: hasta <b>15 metros</b> y <b>20 kbps</b>. Sin módem (dos computadoras directas) se llama <b>null módem</b>.",
+                  "<table class=\"enum-table wide\"><tr><th>Canal</th><th>Significado</th></tr><tr><td class=\"t\">Simplex</td><td>Los datos viajan siempre en una sola dirección</td></tr><tr><td class=\"t\">Half duplex</td><td>En ambas direcciones, pero <b>por turnos</b></td></tr><tr><td class=\"t\">Full duplex</td><td>En ambas direcciones <b>al mismo tiempo</b></td></tr></table>"
+                ]
+              },
+              {
+                "title": "4. SATA y SAS",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Versión</th><th>Frecuencia</th><th>Transferencia</th></tr><tr><td class=\"t\">SATA I</td><td>1500 MHz</td><td>1,5 Gbps</td></tr><tr><td class=\"t\">SATA II</td><td>3000 MHz</td><td>3 Gbps</td></tr><tr><td class=\"t\">SATA III</td><td>6000 MHz</td><td>6 Gbps</td></tr></table>",
+                  "<b>SATA</b> reemplaza al IDE: conexión <b>punto a punto</b> (sin maestro/esclavo), cable más fino y largo, <b>conexión en caliente</b> y pines de datos separados de los de energía. Las versiones son compatibles entre sí.",
+                  "<b>SAS</b> (Serial Attached SCSI) es el sucesor serie del SCSI y sigue usando sus comandos. SAS 300: 3 Gbit/s; SAS 600: 6 Gbit/s. Da una tasa <b>constante por dispositivo</b> y elimina el límite de 16.",
+                  "<b>Compatibilidad:</b> una controladora <b>SAS reconoce discos SATA</b>, pero una SATA no reconoce discos SAS."
+                ]
+              },
+              {
+                "title": "5. USB",
+                "points": [
+                  "Estándar de bus serie que define cables, conectores y protocolos y además <b>alimenta</b> a los dispositivos. USB 1.0 es de <b>1996</b>; el uso masivo llegó con el 1.1 (<b>1998</b>).",
+                  "<table class=\"enum-table wide\"><tr><th>Versión</th><th>Máximo</th></tr><tr><td class=\"t\">1.0 Baja velocidad</td><td>1,5 Mbit/s</td></tr><tr><td class=\"t\">1.1 Velocidad completa</td><td>12 Mbit/s</td></tr><tr><td class=\"t\">2.0 Alta velocidad</td><td>480 Mbit/s</td></tr><tr><td class=\"t\">3.0 Superalta</td><td>4,8 Gbit/s</td></tr><tr><td class=\"t\">3.1</td><td>10 Gbit/s</td></tr><tr><td class=\"t\">3.2</td><td>20 Gbit/s</td></tr><tr><td class=\"t\">USB 4</td><td>40 Gbit/s</td></tr></table>",
+                  "Transmisión <b>diferencial</b> por par trenzado (D+ y D−), que reduce el ruido. USB 2.0 es <b>half duplex</b>; USB 3.0 agrega otro par y es <b>full duplex</b>.",
+                  "Topología de <b>estrella extendida</b>: hasta <b>127 dispositivos</b> y <b>5 hubs externos</b>. Corriente: 500 mA (2.0) y 900 mA (3.0)."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Interfaz",
+                "def": "Puerto que comunica dispositivos con la motherboard."
+              },
+              {
+                "term": "IDE/ATA",
+                "def": "Paralela, maestro/esclavo."
+              },
+              {
+                "term": "SCSI",
+                "def": "Paralela con protocolo propio; servidores."
+              },
+              {
+                "term": "SATA",
+                "def": "Serie punto a punto."
+              },
+              {
+                "term": "SAS",
+                "def": "SCSI en serie."
+              },
+              {
+                "term": "DTE / DCE",
+                "def": "Terminal de datos / equipo de comunicación."
+              }
+            ],
+            "exam_traps": [
+              "Full duplex es <b>simultáneo</b>; half duplex es <b>por turnos</b>.",
+              "SAS acepta discos SATA, <b>pero no al revés</b>.",
+              "SATA <b>no</b> usa maestro/esclavo; IDE sí.",
+              "USB 2.0 es half duplex y USB 3.0 full duplex.",
+              "La lectura dice que los datos de Centronics van en los pines 2 al 7; para 8 líneas son del <b>2 al 9</b>.",
+              "Ojo con las unidades: SATA en <b>Gbps</b> (bits) y ATA en <b>MB/s</b> (bytes)."
+            ]
+          },
+          {
+            "id": "L3",
+            "title": "Lectura 3: Conexión interna (buses)",
+            "summary": "Qué es un bus, sus tipos (datos, direcciones, control), jerarquía, arbitraje y buses comerciales (ISA, PCI, AGP, PCI Express, InfiniBand).",
+            "detail": [
+              {
+                "title": "1. Concepto",
+                "points": [
+                  "El <b>bus</b> es un sistema digital que transfiere datos entre componentes. Es <b>compartido</b>: para que la información no se destruya, en cada momento lo usa <b>un solo dispositivo</b>.",
+                  "Antecedente: el <b>S-100</b> (Altair 8800, 1974), primer bus estándar de los microordenadores.",
+                  "<b>Paralelo</b> parece más eficiente, pero exige frecuencias más bajas y cables cortos (interferencias, ruido, retardos). La tendencia es usar <b>buses serie multicanal</b>: más difíciles de implementar, pero más rápidos y con cables más largos."
+                ]
+              },
+              {
+                "title": "2. Tipos según lo que transportan",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Bus</th><th>Sentido</th><th>Detalle</th></tr><tr><td class=\"t\">Direcciones</td><td><b>Unidireccional</b> (sale de la CPU)</td><td>Con <i>n</i> líneas hay 2<sup>n</sup> direcciones posibles</td></tr><tr><td class=\"t\">Datos</td><td><b>Bidireccional</b></td><td>Su ancho indica la rapidez de procesamiento. Antes se usa el de direcciones</td></tr><tr><td class=\"t\">Control</td><td>En ambos sentidos</td><td>Sincroniza. La CPU envía R/W; los periféricos envían INT, RESET, BUS RQ</td></tr></table>",
+                  "<b>Ancho del bus:</b> cantidad de líneas paralelas. Un bus de 32 bits tiene 32 líneas."
+                ]
+              },
+              {
+                "title": "3. Jerarquía de buses",
+                "points": [
+                  "Un único bus se congestionaría; por eso se usan varios, ordenados por <b>frecuencia de uso y velocidad</b>.",
+                  "<svg viewBox=\"0 0 560 220\" style=\"max-width:560px;width:100%;display:block;margin:6px auto\" font-family=\"Segoe UI, Arial, sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect x=\"20\" y=\"10\" width=\"110\" height=\"36\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"75.0\" y=\"32.55\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">Procesador</text><rect x=\"330\" y=\"10\" width=\"110\" height=\"36\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"385.0\" y=\"32.55\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">Caché</text><rect x=\"20\" y=\"85\" width=\"110\" height=\"36\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"75.0\" y=\"107.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Memoria principal</text><line x1=\"130\" y1=\"28\" x2=\"330\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"230\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Bus local (80 %)</text><line x1=\"10\" y1=\"140\" x2=\"460\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"235\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Bus del sistema (15 %)</text><line x1=\"10\" y1=\"212\" x2=\"550\" y2=\"212\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"330\" y=\"204\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Bus de expansión (5 %): red, SCSI, módem, serie</text><line x1=\"75\" y1=\"121\" x2=\"75\" y2=\"140\" stroke=\"currentColor\"/><line x1=\"385\" y1=\"46\" x2=\"385\" y2=\"140\" stroke=\"currentColor\"/><rect x=\"60\" y=\"156\" width=\"150\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"135.0\" y=\"175.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Interfaz de expansión</text><line x1=\"135\" y1=\"140\" x2=\"135\" y2=\"156\" stroke=\"currentColor\"/><line x1=\"135\" y1=\"186\" x2=\"135\" y2=\"212\" stroke=\"currentColor\"/></svg>",
+                  "La interfaz de <b>expansión</b> aísla el tráfico memoria-procesador del tráfico de E/S. Otro diseño agrega un <b>bus de alta velocidad</b> para video o red rápida."
+                ]
+              },
+              {
+                "title": "4. Arbitraje",
+                "points": [
+                  "Determina <b>qué dispositivo usa el bus</b> en cada momento.",
+                  "<table class=\"enum-table wide\"><tr><th>Método</th><th>Cómo funciona</th></tr><tr><td class=\"t\">Centralizado</td><td>Un dispositivo controla a todos los demás</td></tr><tr><td class=\"t\">Distribuido</td><td>Cada dispositivo controla su propio acceso</td></tr></table>",
+                  "El que origina la petición es el <b>maestro</b>; el que la recibe, el <b>esclavo</b>."
+                ]
+              },
+              {
+                "title": "5. Buses comerciales",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Bus</th><th>Ancho</th><th>Velocidad</th><th>Uso</th></tr><tr><td class=\"t\">ISA</td><td>8 o 16 bits</td><td>≈ 6 Mbps</td><td>Década de 1980</td></tr><tr><td class=\"t\">PCI</td><td>32 o 64 bits</td><td>hasta 4,3 Gbps</td><td>Década de 1990</td></tr><tr><td class=\"t\">AGP</td><td>32 bits</td><td>hasta 17 Gbps</td><td>Exclusivo para video</td></tr><tr><td class=\"t\">PCI Express</td><td>1 a 32 carriles serie</td><td>hasta 31,5 Gbps</td><td>Actual; «x» = cantidad de carriles</td></tr><tr><td class=\"t\">InfiniBand</td><td>Serie bidireccional</td><td>hasta 96 Gbps</td><td>Clústeres de alto rendimiento</td></tr></table>",
+                  "<b>PCI Express</b> tiene tres capas: <b>física</b> (señales), <b>enlace de datos</b> (control de flujo y confiabilidad) y <b>transacción</b> (paquetes). El chipset es la raíz y un switch maneja los flujos. Mantiene compatibilidad con PCI.",
+                  "<table class=\"enum-table wide\"><tr><th>Versión</th><th>1x (MB/s)</th><th>16x (MB/s)</th></tr><tr><td class=\"t\">PCI Express 1.1</td><td>250</td><td>4.000</td></tr><tr><td class=\"t\">PCI Express 2.0</td><td>500</td><td>8.000</td></tr><tr><td class=\"t\">PCI Express 3.0</td><td>1.000</td><td>16.000</td></tr></table>",
+                  "<b>InfiniBand</b> se pensó <b>hacia el exterior</b> del procesador, al revés de los demás buses. 2,5 Gbps por enlace; doble y cuádruple tasa: 5 y 10 Gbps."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Bus",
+                "def": "Sistema digital compartido que transfiere datos."
+              },
+              {
+                "term": "Ancho de bus",
+                "def": "Cantidad de líneas."
+              },
+              {
+                "term": "Arbitraje",
+                "def": "Decide quién usa el bus."
+              },
+              {
+                "term": "Maestro / esclavo",
+                "def": "Origina / recibe la petición."
+              },
+              {
+                "term": "PCI Express",
+                "def": "Bus serie por carriles con 3 capas."
+              }
+            ],
+            "exam_traps": [
+              "Bus de direcciones: <b>unidireccional</b>. Bus de datos: <b>bidireccional</b>.",
+              "Reparto clásico: <b>80 % caché, 15 % memoria principal, 5 % E/S</b>.",
+              "PCI es paralelo; <b>PCI Express es serie</b>.",
+              "Con <i>n</i> líneas de dirección se direccionan <b>2<sup>n</sup></b> posiciones."
+            ]
+          },
+          {
+            "id": "L4",
+            "title": "Lectura 4: Interconexión con periféricos de E/S",
+            "summary": "Periféricos, módulos de E/S y las tres técnicas para administrarla: programada, por interrupciones y DMA.",
+            "detail": [
+              {
+                "title": "1. Periféricos",
+                "points": [
+                  "Como sus velocidades son menores y distintas, <b>no se conectan directo al bus del sistema</b>: usan un <b>módulo de E/S</b>.",
+                  "<table class=\"enum-table wide\"><tr><th>Interacción</th><th>Ejemplos</th></tr><tr><td class=\"t\">Con humanos</td><td>Pantalla, parlantes, teclado, impresora, mouse</td></tr><tr><td class=\"t\">Con otras máquinas</td><td>Discos externos, sensores</td></tr><tr><td class=\"t\">De comunicación</td><td>Permiten ambos tipos (por ejemplo, un monitor remoto)</td></tr></table>",
+                  "Un dispositivo externo tiene <b>lógica de control</b>, <b>buffer</b> y <b>transductor</b> (convierte señales eléctricas al tipo de señal del periférico, o al revés).",
+                  "<b>USB 4</b>: se basa en Thunderbolt 3, usa conector tipo C, llega a 40 Gbps y 100 W, y deja atrás al USB-A."
+                ]
+              },
+              {
+                "title": "2. Funciones del módulo de E/S",
+                "points": [
+                  "<ol class=\"enum\"><li>Reconocer la dirección del dispositivo requerido.</li><li>Transferir datos entre CPU y dispositivo.</li><li>Recibir los comandos de la CPU.</li><li>Mantener el estado del periférico y la comunicación.</li><li><b>Almacenamiento temporal (buffer)</b>, por la diferencia de velocidades.</li><li><b>Detección de errores</b>, por ejemplo con bit de paridad.</li></ol>",
+                  "Se conecta al bus por líneas de control, datos y dirección, y <b>le oculta a la CPU</b> las particularidades de cada dispositivo."
+                ]
+              },
+              {
+                "title": "3. Las tres técnicas",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Técnica</th><th>Cómo funciona</th><th>Ventaja</th><th>Desventaja</th></tr><tr><td class=\"t\">E/S programada</td><td>La CPU controla todo y <b>espera</b> consultando el estado</td><td>Simple</td><td>La CPU no puede hacer otra tarea: desperdicio</td></tr><tr><td class=\"t\">Por interrupciones</td><td>La CPU da la orden y sigue con otra cosa; el módulo <b>avisa</b> cuando está listo</td><td>Aprovecha mejor la CPU</td><td>La CPU igual participa en cada transferencia</td></tr><tr><td class=\"t\">DMA</td><td>Un módulo de DMA <b>accede directo a la memoria</b></td><td>Libera a la CPU</td><td>Puede quitarle ciclos de bus</td></tr></table>"
+                ]
+              },
+              {
+                "title": "4. Interrupciones",
+                "points": [
+                  "Al aceptar una, el procesador <b>guarda el PC y los registros</b> del programa en curso, la atiende y después continúa.",
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Característica</th></tr><tr><td class=\"t\">Enmascarables</td><td>La CPU puede decidir no atenderlas o postergarlas</td></tr><tr><td class=\"t\">No enmascarables</td><td>Se atienden siempre</td></tr></table>",
+                  "<b>Cómo identificar quién interrumpió:</b>",
+                  "<table class=\"enum-table wide\"><tr><th>Técnica</th><th>Detalle</th></tr><tr><td class=\"t\">Varias líneas</td><td>La más simple; poco adecuada por diseño</td></tr><tr><td class=\"t\">Consulta de software</td><td>Se pregunta a cada dispositivo; consume tiempo</td></tr><tr><td class=\"t\">Conexión en cadena</td><td>Una línea de identificación (<i>daisy chain</i>)</td></tr><tr><td class=\"t\">Arbitraje de bus</td><td>Primero se pide permiso para usar el bus, así queda identificado</td></tr></table>"
+                ]
+              },
+              {
+                "title": "5. DMA",
+                "points": [
+                  "<b>Problemas que resuelve:</b> en las otras dos técnicas, (1) la velocidad queda limitada por la CPU y (2) la CPU gasta instrucciones en cada transferencia.",
+                  "El módulo de DMA <b>imita al procesador</b> y toma el control del bus: lo usa cuando la CPU no lo necesita o la obliga a suspenderse por un ciclo (<b>robo de ciclo</b>).",
+                  "La CPU le indica operación, dispositivo y dirección de memoria, y sigue con otra tarea."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Módulo de E/S",
+                "def": "Intermediario entre bus y periféricos."
+              },
+              {
+                "term": "Transductor",
+                "def": "Convierte un tipo de señal en otro."
+              },
+              {
+                "term": "Interrupción",
+                "def": "Aviso que suspende el programa en curso."
+              },
+              {
+                "term": "Enmascarable",
+                "def": "Puede ignorarse o postergarse."
+              },
+              {
+                "term": "DMA",
+                "def": "Acceso directo a memoria sin pasar por la CPU."
+              }
+            ],
+            "exam_traps": [
+              "En E/S <b>programada</b> la CPU espera; con <b>interrupciones</b> sigue trabajando; con <b>DMA</b> no interviene en la transferencia.",
+              "El DMA <b>no es gratis</b>: puede robarle un ciclo de bus a la CPU.",
+              "Las <b>no enmascarables</b> se atienden siempre.",
+              "El buffer existe por la <b>diferencia de velocidades</b>."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M3",
+        "name": "Módulo 3: Microprocesador, unidad de control, memoria caché y RISC vs. CISC",
+        "lectures": [
+          {
+            "id": "L1",
+            "title": "Lectura 1: Microprocesadores",
+            "summary": "Componentes del procesador (registros, ALU, UC, FPU, MMU, SIMD), representación de enteros y reales, overflow, buses internos y multiplicador.",
+            "detail": [
+              {
+                "title": "1. Multithreading e Hyper-Threading",
+                "points": [
+                  "<b>Multithreading:</b> dividir el trabajo en subprocesos que se ejecutan en paralelo. <b>Hyper-Threading</b> (Intel): cada <b>núcleo físico se comporta como dos núcleos lógicos</b> y aprovecha tiempos muertos (hasta 30 % más en servidores). Ejemplo: i9-10900K, 10 núcleos y 20 subprocesos."
+                ]
+              },
+              {
+                "title": "2. Componentes",
+                "points": [
+                  "La CPU <b>procesa datos y los transfiere</b> a los demás componentes ejecutando instrucciones. Tiene tres componentes principales: <b>registros, ALU y unidad de control</b>. Puede sumar:",
+                  "<table class=\"enum-table wide\"><tr><th>Unidad</th><th>Función</th></tr><tr><td class=\"t\">SIMD</td><td>Una instrucción sobre muchos datos (vectores, multimedia)</td></tr><tr><td class=\"t\">Caché</td><td>Uno o más niveles dentro del chip</td></tr><tr><td class=\"t\">MMU</td><td>Traduce <b>direcciones virtuales a físicas</b> y protege el espacio de cada programa y del sistema operativo</td></tr><tr><td class=\"t\">FPU</td><td>Operaciones en <b>punto flotante</b>, con registros propios</td></tr></table>"
+                ]
+              },
+              {
+                "title": "3. Registros",
+                "points": [
+                  "Memoria de acceso rápido <b>dentro del procesador</b>, implementada con RAM estática. La ALU <b>solo trabaja con registros internos</b>.",
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Contenido</th></tr><tr><td class=\"t\">Propósito general</td><td>Operandos de las instrucciones: datos o direccionamiento</td></tr><tr><td class=\"t\">De instrucción</td><td><b>PC</b>: dirección de la siguiente instrucción · <b>IR</b>: instrucción a ejecutar</td></tr><tr><td class=\"t\">De acceso a memoria</td><td><b>MAR</b>: dirección a la que se accede · <b>MBR</b>: dato leído o a escribir</td></tr><tr><td class=\"t\">De estado y control</td><td>Bits que cambian según el resultado de las operaciones o las interrupciones</td></tr></table>"
+                ]
+              },
+              {
+                "title": "4. ALU",
+                "points": [
+                  "<b>Circuito combinacional</b> que opera con enteros y reales. <b>Aritméticas:</b> suma, resta, multiplicación, división, ±1. <b>Lógicas:</b> AND, OR, NOT, XOR, desplazamiento y rotación.",
+                  "La <b>FPU</b> empezó como coprocesador separado; hoy está dentro del procesador, pero sigue siendo una unidad aparte."
+                ]
+              },
+              {
+                "title": "5. Enteros",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Formato</th><th>Regla</th><th>Rango</th><th>Con 3 bits</th></tr><tr><td class=\"t\">Sin signo</td><td>Todos los bits son magnitud</td><td>0 a 2<sup>n</sup> − 1</td><td>0 a 7</td></tr><tr><td class=\"t\">Magnitud con signo</td><td>Bit izquierdo = signo (0 +, 1 −)</td><td>−(2<sup>n−1</sup>−1) a +(2<sup>n−1</sup>−1)</td><td>−3 a +3</td></tr><tr><td class=\"t\">Complemento a 2</td><td>Positivos: magnitud real. Negativos: complemento a la base</td><td>−2<sup>n−1</sup> a 2<sup>n−1</sup> − 1</td><td>−4 a +3</td></tr></table>",
+                  "El más usado es el <b>complemento a 2</b>, en 32 o 64 bits.",
+                  "<b>Cómo se calcula:</b> 2<sup>n</sup> − número, o bien <b>invertir los bits y sumar 1</b>. Ej. (3 bits): −2 → 010 → 101 + 1 = <b>110</b>; −3 → 011 → 100 + 1 = <b>101</b>.",
+                  "<b>Overflow:</b> el resultado no entra en el rango. Ej.: 101 + 111 = 1100 (5+7=12); con 3 bits queda 100 y es incorrecto. Se avisa con una <b>bandera (flag)</b> en el registro de estado."
+                ]
+              },
+              {
+                "title": "6. Reales",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Notación</th><th>Cómo es</th></tr><tr><td class=\"t\">Punto fijo</td><td>La coma está en una posición fija: cantidad de bits definida para parte entera y decimal</td></tr><tr><td class=\"t\">Punto flotante</td><td>Tres campos: <b>signo, mantisa y exponente</b>. Valor = ± mantisa × 2<sup>exponente</sup></td></tr></table>",
+                  "El punto flotante <b>amplía el rango</b>. En 16 bits, el mayor entero con signo es +32.767; con 8 bits de mantisa y 8 de exponente se llega a <b>127 × 2<sup>127</sup></b>.",
+                  "Ejemplo: 3,5 = 11,1<sub>2</sub> = 111<sub>2</sub> × 2<sup>−1</sup> (mantisa entera: 7/2) = 0,111<sub>2</sub> × 2<sup>2</sup> (mantisa fraccionaria normalizada: 0,875 × 4)."
+                ]
+              },
+              {
+                "title": "7. Buses internos y multiplicador",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><td class=\"t\">FSB</td><td>Bus frontal: unía la CPU con el resto de la placa. Se fue reemplazando por una unidad de E/S dentro de la CPU</td></tr><tr><td class=\"t\">BSB</td><td>Une el procesador con su caché (normalmente L2)</td></tr><tr><td class=\"t\">Multiplicador</td><td>Relación entre el reloj de la CPU y el externo. Ej.: ×10 con 200 MHz → 2000 MHz. Desbloqueado permite <b>overclocking</b></td></tr></table>"
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Hyper-Threading",
+                "def": "Dos núcleos lógicos por núcleo físico."
+              },
+              {
+                "term": "MMU",
+                "def": "Traduce direcciones virtuales a físicas."
+              },
+              {
+                "term": "FPU",
+                "def": "Unidad de punto flotante."
+              },
+              {
+                "term": "MAR / MBR",
+                "def": "Dirección de memoria / dato de memoria."
+              },
+              {
+                "term": "Complemento a 2",
+                "def": "Representación habitual de enteros con signo."
+              },
+              {
+                "term": "Overflow",
+                "def": "Resultado fuera del rango representable."
+              }
+            ],
+            "exam_traps": [
+              "MAR guarda la <b>dirección</b>; MBR guarda el <b>dato</b>.",
+              "Rango en complemento a 2: <b>asimétrico</b>, hay un negativo más (−4 a +3 con 3 bits).",
+              "La ALU es un circuito <b>combinacional</b>; los registros son secuenciales.",
+              "La ALU solo opera con <b>registros internos</b>, nunca directo sobre la RAM.",
+              "Hyper-Threading duplica los núcleos <b>lógicos</b>, no los físicos."
+            ]
+          },
+          {
+            "id": "L2",
+            "title": "Lectura 2: El ciclo de instrucción y la unidad de control",
+            "summary": "Las cuatro fases del ciclo, segmentación, microoperaciones, direccionamiento y diseño cableado o microprogramado de la UC.",
+            "detail": [
+              {
+                "title": "1. Ciclo de ejecución",
+                "points": [
+                  "<svg viewBox=\"0 0 560 90\" style=\"max-width:560px;width:100%;display:block;margin:6px auto\" font-family=\"Segoe UI, Arial, sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect x=\"5\" y=\"20\" width=\"115\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"62.5\" y=\"41.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">1. Lectura de</text><text x=\"62.5\" y=\"55.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">la instrucción</text><rect x=\"150\" y=\"20\" width=\"115\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"207.5\" y=\"41.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">2. Lectura de</text><text x=\"207.5\" y=\"55.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">operandos</text><rect x=\"295\" y=\"20\" width=\"115\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"352.5\" y=\"41.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">3. Ejecución y</text><text x=\"352.5\" y=\"55.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">almacenamiento</text><rect x=\"440\" y=\"20\" width=\"115\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"497.5\" y=\"41.35\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">4. Comprobación</text><text x=\"497.5\" y=\"54.35\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\">de interrupciones</text><line x1=\"120\" y1=\"44\" x2=\"150\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"265\" y1=\"44\" x2=\"295\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"410\" y1=\"44\" x2=\"440\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><path d=\"M497 68 V84 H62 V70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/></svg>",
+                  "<table class=\"enum-table wide\"><tr><th>Fase</th><th>Qué se hace</th></tr><tr><td class=\"t\">1. Lectura de la instrucción</td><td>Leer la instrucción (PC → memoria → IR), <b>decodificarla</b> y <b>actualizar el PC</b>. Es común a todas las instrucciones</td></tr><tr><td class=\"t\">2. Lectura de operandos fuente</td><td>Se repite por cada operando; depende del <b>modo de direccionamiento</b></td></tr><tr><td class=\"t\">3. Ejecución y almacenamiento</td><td>Depende del código de operación. Puede modificar los bits de estado y guarda el resultado en el destino</td></tr><tr><td class=\"t\">4. Comprobación de interrupciones</td><td>Si hay una petición, transfiere el control a la <b>rutina de servicio (RSI)</b>; si no, sigue con la próxima</td></tr></table>"
+                ]
+              },
+              {
+                "title": "2. Atención de una interrupción",
+                "points": [
+                  "<ol class=\"enum\"><li>Guardar el <b>PC</b> y la <b>palabra de estado</b> (generalmente en la pila).</li><li>Cargar en el PC la dirección de la rutina de servicio.</li><li>Ejecutar la rutina.</li><li>Recuperar el PC y la palabra de estado.</li></ol>"
+                ]
+              },
+              {
+                "title": "3. Segmentación (pipeline)",
+                "points": [
+                  "Funciona como una <b>línea de montaje</b>: con N etapas se trabaja sobre N instrucciones a la vez.",
+                  "<b>No reduce el tiempo de cada instrucción</b>; reduce el tiempo total. Ej.: 3 instrucciones de 3 etapas: 9 etapas sin segmentar y <b>5 segmentadas</b>. En general: <b>etapas + instrucciones − 1</b>.",
+                  "<b>A resolver en el diseño:</b> equilibrar las etapas, disponer de recursos para todas a la vez y tratar las <b>instrucciones de salto</b>."
+                ]
+              },
+              {
+                "title": "4. Unidad de control y microoperaciones",
+                "points": [
+                  "La UC es «el cerebro»: su dificultad no está en las tareas sino en la <b>sincronización</b>.",
+                  "<table class=\"enum-table wide\"><tr><th>Microoperación</th><th>Descripción</th></tr><tr><td class=\"t\">Transferencia interna</td><td>Entre registros internos</td></tr><tr><td class=\"t\">Interna con transformación</td><td>Operaciones aritméticas o lógicas con registros internos</td></tr><tr><td class=\"t\">Externa</td><td>Entre registros internos y elementos externos (bus, memoria)</td></tr></table>",
+                  "Una <b>señal de control</b> es una línea física que sale de la UC y lleva un 0 o un 1; se activa por <b>flanco</b> o por <b>nivel</b>. El <b>ciclo de reloj</b> es el tiempo mínimo de una microoperación."
+                ]
+              },
+              {
+                "title": "5. Modos de direccionamiento",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Modo</th><th>Dónde está el dato</th><th>Qué hay que hacer</th></tr><tr><td class=\"t\">Inmediato</td><td>En la propia instrucción</td><td>No hace falta buscarlo</td></tr><tr><td class=\"t\">Directo (a registro)</td><td>En un registro</td><td>Ya está en la CPU</td></tr><tr><td class=\"t\">Relativo a registro</td><td>En la memoria</td><td>Hay que traerlo al <b>MBR</b></td></tr></table>"
+                ]
+              },
+              {
+                "title": "6. Diseño de la UC",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Tipo</th><th>Cómo funciona</th><th>Balance</th></tr><tr><td class=\"t\">Cableada</td><td><b>Circuito combinacional</b> que convierte entradas en señales de control. Entradas: registro de instrucción (con decodificador), reloj, indicadores y señales del bus</td><td>Rápida, pero muy compleja</td></tr><tr><td class=\"t\">Microprogramada (Wilkes)</td><td>Una <b>memoria de control</b> guarda las microinstrucciones de cada instrucción</td><td>Más flexible</td></tr></table>",
+                  "<table class=\"enum-table wide\"><tr><td class=\"t\">Palabra de control</td><td>Conjunto de bits: uno por señal de control</td></tr><tr><td class=\"t\">Microinstrucción</td><td>Microoperaciones que se hacen <b>a la vez</b> en un período</td></tr><tr><td class=\"t\">Microprograma</td><td>Conjunto de microinstrucciones de una instrucción (microcódigo o <b>firmware</b>)</td></tr></table>",
+                  "<b>Horizontal:</b> dirección siguiente + condición + palabra de control (larga). <b>Vertical:</b> codifica la palabra de control para acortarla, pero <b>necesita un decodificador</b>."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Ciclo de instrucción",
+                "def": "Cuatro fases que ejecutan una instrucción."
+              },
+              {
+                "term": "Pipeline",
+                "def": "Ejecución solapada de instrucciones por etapas."
+              },
+              {
+                "term": "Microoperación",
+                "def": "Operación elemental de un ciclo de reloj."
+              },
+              {
+                "term": "UC cableada",
+                "def": "Con lógica combinacional."
+              },
+              {
+                "term": "UC microprogramada",
+                "def": "Con memoria de control."
+              },
+              {
+                "term": "RSI",
+                "def": "Rutina de servicio a la interrupción."
+              }
+            ],
+            "exam_traps": [
+              "La segmentación <b>no acelera cada instrucción</b>, sino el conjunto.",
+              "Son <b>cuatro</b> fases (en un pasaje la lectura dice cinco por error).",
+              "Horizontal = <b>larga, sin decodificador</b>. Vertical = <b>corta, con decodificador</b>.",
+              "Cableada = <b>circuito</b>; microprogramada = <b>memoria de control</b>.",
+              "La lectura usa «directo» para el dato en un <b>registro</b> y «relativo a registro» para el dato en <b>memoria</b>."
+            ]
+          },
+          {
+            "id": "L3",
+            "title": "Lectura 3: La memoria caché",
+            "summary": "Jerarquía de memoria, niveles L1/L2/L3, aciertos y fallos, tiempo medio de acceso, políticas de asignación, reemplazo y escritura.",
+            "detail": [
+              {
+                "title": "1. Jerarquía",
+                "points": [
+                  "<svg viewBox=\"0 0 640 170\" style=\"max-width:640px;width:100%;display:block;margin:6px auto\" font-family=\"Segoe UI, Arial, sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><path d=\"M365 6 H415 L448 42 H332 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"390\" y=\"29\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Registros</text><path d=\"M328 46 H452 L485 82 H295 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"390\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Caché L1 · L2 · L3</text><path d=\"M291 86 H489 L522 122 H258 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"390\" y=\"109\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Memoria principal (RAM)</text><path d=\"M254 126 H526 L559 162 H221 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"390\" y=\"149\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Secundaria: SSD, HDD, ROM</text><text x=\"8\" y=\"26\" font-size=\"12\" fill=\"currentColor\">más rápida y cara</text><text x=\"8\" y=\"150\" font-size=\"12\" fill=\"currentColor\">más lenta y barata</text><text x=\"8\" y=\"168\" font-size=\"12\" fill=\"currentColor\">más capacidad</text></svg>",
+                  "Factores: <b>costo por GB, tiempo de acceso y permanencia</b>. Los registros son los más rápidos y caros; los HDD, los más lentos y baratos."
+                ]
+              },
+              {
+                "title": "2. Niveles de caché",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Nivel</th><th>Velocidad</th><th>Ubicación</th><th>Tamaño</th></tr><tr><td class=\"t\">L1</td><td>La más chica y rápida</td><td>Una por núcleo, dividida en <b>datos e instrucciones</b></td><td>≈ 32 KB cada una</td></tr><tr><td class=\"t\">L2</td><td>Más lenta y grande</td><td>Normalmente una por núcleo</td><td>≈ 256 KB</td></tr><tr><td class=\"t\">L3</td><td>La más lenta de las tres (igual mucho más rápida que la RAM)</td><td><b>Compartida</b> entre núcleos</td><td>8 a 16 MB (hasta 30)</td></tr></table>"
+                ]
+              },
+              {
+                "title": "3. Aciertos y fallos",
+                "points": [
+                  "La caché funciona por la <b>proximidad referencial</b>: los programas tienden a reutilizar datos e instrucciones cercanos. Los traslados son por <b>bloques</b>, no por palabras sueltas.",
+                  "<b>Acierto:</b> el dato está en caché. <b>Fallo:</b> hay que traer el bloque de la memoria principal y después se entrega el dato.",
+                  "<table class=\"enum-table wide\"><tr><td class=\"t\">Tasa de fallos</td><td>T<sub>f</sub> = fallos / accesos (se espera menos del <b>10 %</b>)</td></tr><tr><td class=\"t\">Tasa de aciertos</td><td>T<sub>e</sub> = aciertos / accesos = 1 − T<sub>f</sub></td></tr><tr><td class=\"t\">Tiempo medio</td><td><b>t<sub>m</sub> = T<sub>f</sub> × t<sub>f</sub> + (1 − T<sub>f</sub>) × t<sub>e</sub></b> = T<sub>f</sub> × (t<sub>f</sub> − t<sub>e</sub>) + t<sub>e</sub></td></tr></table>",
+                  "Ejemplo: T<sub>f</sub> = 5 %, t<sub>e</sub> = 2 ns, t<sub>f</sub> = 100 ns → 0,05 × 100 + 0,95 × 2 = <b>6,9 ns</b>."
+                ]
+              },
+              {
+                "title": "4. Líneas",
+                "points": [
+                  "Cada <b>línea</b> guarda un bloque más una <b>etiqueta</b> que dice qué bloque es. Tamaño habitual: 32 a 128 bytes.",
+                  "Agrandarla aprovecha mejor la <b>localidad espacial</b>, pero hasta cierto punto: cada fallo tarda más y quedan menos líneas."
+                ]
+              },
+              {
+                "title": "5. Políticas de asignación",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Política</th><th>Dónde va el bloque</th><th>Tasa de fallos</th><th>Costo</th></tr><tr><td class=\"t\">Directa</td><td>Una única línea</td><td>La <b>más alta</b></td><td>La más barata y simple</td></tr><tr><td class=\"t\">Completamente asociativa</td><td>Cualquier línea</td><td>La <b>más baja</b></td><td>La más cara y compleja; casi no se usa</td></tr><tr><td class=\"t\">Asociativa por conjuntos</td><td>Cualquier línea de <b>un conjunto</b></td><td>Intermedia</td><td>Combina las dos (n-asociativa)</td></tr></table>"
+                ]
+              },
+              {
+                "title": "6. Algoritmos de reemplazo",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Algoritmo</th><th>Qué línea reemplaza</th></tr><tr><td class=\"t\">FIFO</td><td>Sale la línea que entró hace más tiempo (cola o buffer circular)</td></tr><tr><td class=\"t\">LFU</td><td>Sale la usada <b>menos veces</b> (necesita contador)</td></tr><tr><td class=\"t\">LRU</td><td>Sale la que hace <b>más tiempo que no se usa</b>. El más eficiente y el más difícil de implementar</td></tr><tr><td class=\"t\">Aleatorio</td><td>Al azar; rinde solo un poco menos que los demás</td></tr></table>",
+                  "En asignación <b>directa</b> no hace falta algoritmo: se reemplaza la única línea posible."
+                ]
+              },
+              {
+                "title": "7. Políticas de escritura",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Política</th><th>Cómo funciona</th><th>Balance</th></tr><tr><td class=\"t\">Inmediata (write through)</td><td>Escribe en caché <b>y</b> en memoria a la vez</td><td>Siempre coherente y fácil, pero mucho tráfico</td></tr><tr><td class=\"t\">Aplazada (write back)</td><td>Escribe solo en caché; la memoria se actualiza <b>al reemplazar</b> la línea</td><td>Menos tráfico, pero necesita bits de modificación y encarece el reemplazo</td></tr></table>",
+                  "<b>Fallo en escritura:</b> (1) escribir solo en memoria (inmediata); (2) traer el bloque y escribir en ambas (lo habitual en inmediata); (3) traer el bloque y escribir solo en caché (lo habitual en aplazada)."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Acierto / fallo",
+                "def": "El dato está / no está en la caché."
+              },
+              {
+                "term": "Proximidad referencial",
+                "def": "Tendencia a reutilizar datos cercanos."
+              },
+              {
+                "term": "Línea",
+                "def": "Bloque de la caché más su etiqueta."
+              },
+              {
+                "term": "LRU",
+                "def": "Reemplaza la menos recientemente usada."
+              },
+              {
+                "term": "Write through",
+                "def": "Escritura inmediata."
+              },
+              {
+                "term": "Write back",
+                "def": "Escritura aplazada."
+              }
+            ],
+            "exam_traps": [
+              "<b>LRU</b>: hace más tiempo que no se usa. <b>LFU</b>: se usó menos veces. <b>FIFO</b>: entró primero.",
+              "Directa: <b>más fallos</b>, más barata. Asociativa: <b>menos fallos</b>, más cara.",
+              "L3 es <b>compartida</b>; L1 se divide en datos e instrucciones.",
+              "Agrandar la línea <b>no siempre</b> mejora.",
+              "Write through mantiene coherencia permanente; <b>write back</b> actualiza al reemplazar."
+            ]
+          },
+          {
+            "id": "L4",
+            "title": "Lectura 4: RISC vs. CISC",
+            "summary": "Dos filosofías de conjunto de instrucciones: características, diferencias y tendencia actual.",
+            "detail": [
+              {
+                "title": "1. Qué se elige",
+                "points": [
+                  "El <b>conjunto de instrucciones</b> condiciona el diseño físico del procesador, y toda operación debe poder expresarse con esas instrucciones.",
+                  "<b>CISC:</b> instrucciones de máquina → conversión a microcódigo → microinstrucciones → ejecución. <b>RISC:</b> instrucciones de máquina → ejecución directa."
+                ]
+              },
+              {
+                "title": "2. Comparación",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Aspecto</th><th>CISC</th><th>RISC</th></tr><tr><td class=\"t\">Significado</td><td>Complex Instruction Set Computer</td><td>Reduced Instruction Set Computer</td></tr><tr><td class=\"t\">Juego de instrucciones</td><td>Amplio (más de 100) y complejo</td><td>Reducido y simple</td></tr><tr><td class=\"t\">Formato</td><td>Longitud <b>variable</b></td><td>Tamaño <b>fijo y corto</b></td></tr><tr><td class=\"t\">Modos de direccionamiento</td><td>Muchos</td><td>Pocos</td></tr><tr><td class=\"t\">Acceso a memoria</td><td>Operandos en memoria o registros; <b>memoria a memoria</b></td><td><b>Load/Store</b>: solo LOAD y STORE acceden a memoria; el resto, registro-registro</td></tr><tr><td class=\"t\">Registros</td><td>Pocos</td><td><b>Amplio banco</b> de propósito general</td></tr><tr><td class=\"t\">Ciclos por instrucción</td><td>3 a 9</td><td>Uno o pocos</td></tr><tr><td class=\"t\">Unidad de control</td><td><b>Microprogramada</b></td><td>Puede ser cableada y microprogramada a la vez</td></tr><tr><td class=\"t\">Segmentación / paralelismo</td><td>Dificultosos</td><td><b>Facilitados</b></td></tr><tr><td class=\"t\">Compilador</td><td>Más simple y rápido</td><td>Más complejo</td></tr><tr><td class=\"t\">Antigüedad</td><td>Anterior</td><td>Posterior; tendencia actual</td></tr><tr><td class=\"t\">Ejemplo</td><td>x86 (Intel, AMD)</td><td>ARM</td></tr><tr><td class=\"t\">Consumo</td><td>65 a 300 W</td><td>5 a 150 W</td></tr></table>"
+                ]
+              },
+              {
+                "title": "3. Por qué importa",
+                "points": [
+                  "x86 tiene <b>pocos registros</b>, por lo que accede más a memoria, y eso <b>consume más energía</b>: por eso no se usa en equipos de muy bajo consumo. <b>ARM</b> (Advanced RISC Machine) domina smartphones, electrodomésticos y TV.",
+                  "En <b>2020 Apple</b> presentó el <b>M1</b> (ARM, 5 nm, 16.000 millones de transistores, 8 núcleos) y empezó a dejar Intel.",
+                  "Muchos CISC de alto rendimiento <b>convierten internamente</b> las instrucciones complejas en varias simples de tipo RISC.",
+                  "<b>Conclusión:</b> los procesadores actuales <b>no son puramente CISC ni RISC</b>; cada familia toma características de la otra."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "CISC",
+                "def": "Conjunto de instrucciones amplio y complejo."
+              },
+              {
+                "term": "RISC",
+                "def": "Conjunto de instrucciones reducido y simple."
+              },
+              {
+                "term": "Load/Store",
+                "def": "Solo LOAD y STORE acceden a memoria."
+              },
+              {
+                "term": "ARM",
+                "def": "Arquitectura RISC de bajo consumo."
+              },
+              {
+                "term": "x86",
+                "def": "Arquitectura CISC de las PC."
+              }
+            ],
+            "exam_traps": [
+              "RISC: instrucciones <b>simples</b>, formato <b>fijo</b>, muchos registros. CISC: lo contrario.",
+              "El compilador de RISC es <b>más complejo</b>, aunque las instrucciones sean más simples.",
+              "CISC usa UC <b>microprogramada</b>.",
+              "x86 = CISC; ARM = RISC.",
+              "Hoy los procesadores son <b>híbridos</b>."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M4",
+        "name": "Módulo 4: Sistemas de archivo, almacenamiento masivo, audio y video",
+        "lectures": [
+          {
+            "id": "L1",
+            "title": "Lectura 1: Sistemas de archivo",
+            "summary": "Qué es un sistema de archivos, la estructura lógica y física del disco, particiones, FAT y NTFS.",
+            "detail": [
+              {
+                "title": "1. Concepto",
+                "points": [
+                  "Un <b>sistema de archivos</b> es la estructura que usa el sistema operativo para <b>organizar los datos</b> de una unidad de almacenamiento. Analogía: las <b>fichas de una biblioteca</b>, que dicen dónde está cada libro y en qué estado.",
+                  "Para usar un disco hay que <b>particionarlo y formatearlo</b>. <b>No hay partición sin sistema de archivos</b>; el espacio sin particionar no se puede usar. El SO trata cada partición como un disco independiente."
+                ]
+              },
+              {
+                "title": "2. Estructura",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Elemento</th><th>Definición</th></tr><tr><td class=\"t\">Pista</td><td>Anillo concéntrico sobre un lado del disco</td></tr><tr><td class=\"t\">Sector</td><td>Porción de pista; generalmente <b>512 bytes</b></td></tr><tr><td class=\"t\">Cilindro</td><td>Conjunto de pistas a las que acceden <b>simultáneamente</b> las cabezas en los distintos platos</td></tr><tr><td class=\"t\">Clúster</td><td>Grupo de sectores. <b>Unidad lógica más pequeña</b> de almacenamiento</td></tr></table>",
+                  "Clúster <b>grande</b>: índice más simple, pero <b>más desperdicio</b> con archivos chicos. El espacio sobrante del último clúster es el <b>slack</b>.",
+                  "<b>Slack = tamaño físico − tamaño lógico.</b> Ej.: gary.txt: 2.048 − 1.034 = 1.014 B; hello.jpg: 4.096 − 3.973 = 123 B."
+                ]
+              },
+              {
+                "title": "3. FAT",
+                "points": [
+                  "Es el más simple. Usa una <b>tabla de asignación</b>, de la que guarda <b>dos copias</b> por seguridad. La tabla y el directorio raíz van en una <b>ubicación fija</b> para poder arrancar.",
+                  "Cada entrada indica el <b>clúster siguiente</b> del archivo o que es el último. Los archivos ocupan la <b>primera ubicación libre</b>. Atributos: solo lectura, oculto, de sistema y de almacenamiento.",
+                  "<table class=\"enum-table wide\"><tr><th>Sección</th><th>Contenido</th></tr><tr><td class=\"t\">1. Sector de arranque</td><td>Primer sector. Información básica, punteros y dirección de la rutina de arranque</td></tr><tr><td class=\"t\">2. Región FAT</td><td>Las dos copias de la tabla</td></tr><tr><td class=\"t\">3. Directorio raíz</td><td>Índice: nombre (máx. 8), extensión (máx. 3), atributos, fecha y hora, primer clúster y tamaño</td></tr><tr><td class=\"t\">4. Región de datos</td><td>Contenido de archivos y carpetas; ocupa casi todo</td></tr></table>",
+                  "<table class=\"enum-table wide\"><tr><th></th><th>FAT12</th><th>FAT16</th><th>FAT32</th></tr><tr><td class=\"t\">Uso</td><td>Disquetes y discos chicos</td><td>Discos chicos a grandes</td><td>Grandes a muy grandes</td></tr><tr><td class=\"t\">Bits por entrada</td><td>12</td><td>16</td><td>28</td></tr><tr><td class=\"t\">Clústeres máx.</td><td>≈ 4.096</td><td>≈ 65.536</td><td>≈ 268 millones</td></tr><tr><td class=\"t\">Tamaño de clúster</td><td>512 B a 4 KB</td><td>2 a 32 KB</td><td>4 a 32 KB</td></tr><tr><td class=\"t\">Volumen máximo</td><td>16 MB</td><td>2 GB</td><td>2 TB</td></tr></table>"
+                ]
+              },
+              {
+                "title": "4. NTFS",
+                "points": [
+                  "No usa objetos especiales en ubicaciones fijas ni depende de sectores de 512 bytes. Su índice es la <b>tabla maestra de archivos</b>, con varias copias.",
+                  "<b>Confiabilidad:</b> posibilidad de <b>recuperación</b>, eliminación de errores graves de <b>un único sector</b> y revisiones. Lleva un <b>registro de transacciones</b>: CHKDSK solo deshace hasta el último punto de confirmación.",
+                  "Tamaños de hasta <b>2<sup>64</sup> bytes</b> (16 exabytes). Nombres de hasta <b>255 caracteres</b>; conserva mayúsculas/minúsculas, pero no las distingue. El usuario puede agregar atributos propios.",
+                  "<b>Límites según la lectura:</b> no conviene en volúmenes menores a 400 MB (por la sobrecarga) y no integra cifrado."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Sistema de archivos",
+                "def": "Estructura para organizar datos en un medio."
+              },
+              {
+                "term": "Partición",
+                "def": "División de una unidad física con su propio sistema de archivos."
+              },
+              {
+                "term": "Sector",
+                "def": "Unidad física, 512 B."
+              },
+              {
+                "term": "Clúster",
+                "def": "Unidad lógica mínima."
+              },
+              {
+                "term": "Slack",
+                "def": "Espacio desperdiciado del último clúster."
+              },
+              {
+                "term": "FAT",
+                "def": "Tabla de asignación de archivos."
+              },
+              {
+                "term": "NTFS",
+                "def": "Sistema recuperable con registro de transacciones."
+              }
+            ],
+            "exam_traps": [
+              "Sector = unidad <b>física</b>; clúster = unidad <b>lógica</b>.",
+              "FAT32 usa <b>28 bits</b> por entrada, no 32.",
+              "FAT guarda <b>dos copias</b> de la tabla.",
+              "En el ejemplo del archivo de 1.800 B, la lectura dice 264 B desperdiciados; la cuenta correcta es 4 × 512 − 1.800 = <b>248 B</b>.",
+              "NTFS <b>no</b> tiene ubicaciones fijas especiales."
+            ]
+          },
+          {
+            "id": "L2",
+            "title": "Lectura 2: Medios de almacenamiento masivo",
+            "summary": "HDD (componentes, rendimiento y capacidad), RAID, medios ópticos y discos de estado sólido.",
+            "detail": [
+              {
+                "title": "1. HDD: componentes",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Parte</th><th>Descripción</th></tr><tr><td class=\"t\">Plato</td><td>Superficie circular de material no magnético recubierta por material magnetizable; cada lado es una cara</td></tr><tr><td class=\"t\">Cabezal</td><td>Lee y escribe; no toca el plato</td></tr><tr><td class=\"t\">Brazo</td><td>Sostiene los cabezales; todos se mueven juntos</td></tr><tr><td class=\"t\">Motor</td><td>Gira los platos a velocidad constante</td></tr></table>",
+                  "Ventaja principal: el <b>costo por GB</b>. Los datos se ubican con <b>CHS</b> (cilindro, cabeza, sector) o <b>LBA</b> (sectores numerados).",
+                  "Fallas (Backblaze): ≈ 5 % anual el primer año y medio (defectos), 1,4 % hasta el tercer año (aleatorias) y ≈ 12 % después (desgaste)."
+                ]
+              },
+              {
+                "title": "2. Rendimiento y capacidad",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Factor</th><th>Qué es</th><th>Cálculo</th></tr><tr><td class=\"t\">Latencia rotacional</td><td>Espera a que el sector pase bajo el cabezal (media vuelta)</td><td>30 / RPM segundos: 15.000 RPM → 2 ms; 5.400 RPM → 5,5 ms</td></tr><tr><td class=\"t\">Tiempo de búsqueda</td><td>Llevar el brazo a la pista</td><td>No es fijo</td></tr><tr><td class=\"t\">Tiempo de transferencia</td><td>Recorrer el sector y transferir</td><td>Tamaño del sector / velocidad de transferencia</td></tr></table>",
+                  "<b>Tiempo de acceso = búsqueda + latencia + transferencia.</b>",
+                  "<b>Capacidad = superficies × pistas por superficie × sectores por pista × bytes por sector.</b> Densidad = pistas por pulgada × bits por pulgada."
+                ]
+              },
+              {
+                "title": "3. RAID",
+                "points": [
+                  "Agrupa discos que el SO ve <b>como uno solo</b>, distribuye los datos y (salvo RAID 0) permite <b>reconstruirlos</b>.",
+                  "<table class=\"enum-table wide\"><tr><th>Nivel</th><th>Cómo funciona</th><th>Redundancia</th><th>Fallas toleradas</th><th>Capacidad útil</th><th>Nota</th></tr><tr><td class=\"t\">RAID 0</td><td>Reparte en franjas (<i>stripes</i>)</td><td>Ninguna</td><td>0</td><td>N discos</td><td>Rendimiento</td></tr><tr><td class=\"t\">RAID 1</td><td>Espejo (<i>mirroring</i>)</td><td>Duplicación</td><td>1</td><td>N/2</td><td>Máxima redundancia; escritura penalizada</td></tr><tr><td class=\"t\">RAID 10</td><td>Espejos de a pares con varios discos</td><td>Duplicación</td><td>1 por par</td><td>N/2</td><td>Costo alto</td></tr><tr><td class=\"t\">RAID 5</td><td>Franjas + paridad <b>distribuida</b> (XOR)</td><td>Paridad</td><td>1</td><td>N − 1</td><td>Buena utilización; escritura más lenta</td></tr><tr><td class=\"t\">RAID 6</td><td>Igual que 5 con <b>doble paridad</b></td><td>Doble paridad</td><td>2</td><td>N − 2</td><td>Más tolerancia</td></tr></table>",
+                  "En <b>RAID 4</b> la paridad va en un disco dedicado. En la práctica se usan 1, 5 y 6."
+                ]
+              },
+              {
+                "title": "4. Medios ópticos",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Medio</th><th>Capacidad</th><th>Detalle</th></tr><tr><td class=\"t\">CD-ROM</td><td>650–700 MB</td><td>Solo lectura</td></tr><tr><td class=\"t\">CD-R / CD-RW</td><td>—</td><td>Una escritura (tinte) / regrabable (<b>cambio de fase</b>)</td></tr><tr><td class=\"t\">DVD</td><td>4,7 / 8,5 / 17 GB</td><td>Una capa / doble capa / doble cara y capa. Existen -R y -RW</td></tr><tr><td class=\"t\">Blu-ray</td><td>25 GB por capa</td><td>BD-ROM, BD-R y BD-RE. Le ganó a HD-DVD</td></tr></table>",
+                  "Se graba con láser en <b>crestas y valles</b> y se lee por el reflejo. Usan <b>una única pista en espiral</b> desde el centro, con sectores iguales: el disco <b>gira más lento en la periferia</b>.",
+                  "Bloque de CD-ROM: 12 (sincronización) + 4 (cabecera) + 2.048 (datos) + 288 (ECC) = <b>2.352 bytes</b>.",
+                  "DVD y Blu-ray guardan más porque juntan más las marcas usando un <b>láser de menor longitud de onda</b> (CD 780 nm, DVD 650 nm, Blu-ray 405 nm)."
+                ]
+              },
+              {
+                "title": "5. SSD y memoria flash",
+                "points": [
+                  "Un <b>SSD</b> es memoria flash. Al transistor se le agrega una <b>compuerta flotante</b>: si atrapa electrones representa <b>0</b>; si no, <b>1</b>. Conserva el dato sin energía.",
+                  "<table class=\"enum-table wide\"><tr><th>Flash</th><th>Acceso</th><th>Uso</th></tr><tr><td class=\"t\">NOR</td><td>Acceso por <b>bit</b>, aleatorio y rápido</td><td>BIOS, SO de celulares</td></tr><tr><td class=\"t\">NAND</td><td>Acceso en grupos de <b>16 o 32 bits</b>; mejor escritura</td><td>Cámaras y SSD</td></tr></table>",
+                  "<table class=\"enum-table wide\"><tr><th></th><th>HDD</th><th>SSD (NAND)</th></tr><tr><td class=\"t\">IOPS</td><td>≈ 300</td><td>45.000 lectura / 15.000 escritura</td></tr><tr><td class=\"t\">Tiempo de acceso</td><td>4 a 10 ms</td><td>0,1 ms</td></tr><tr><td class=\"t\">Costo por GB</td><td>Menor</td><td>Mayor (en baja)</td></tr><tr><td class=\"t\">Partes móviles</td><td>Sí</td><td>No</td></tr></table>",
+                  "<b>Desventajas del SSD:</b> (1) el rendimiento baja con el uso por <b>fragmentación</b> (páginas de 4 KB en bloques de 512 KB: 128 páginas por bloque); (2) <b>escrituras limitadas</b> (≈ 100.000), que se mitigan con una caché que las reparte; (3) <b>menor retención</b> sin energía, peor con temperatura alta (cliente: 105 semanas; empresarial: 20 semanas a 25 °C / 40 °C)."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Latencia rotacional",
+                "def": "Tiempo hasta que el sector pasa bajo el cabezal."
+              },
+              {
+                "term": "Tiempo de búsqueda",
+                "def": "Tiempo de mover el brazo a la pista."
+              },
+              {
+                "term": "RAID",
+                "def": "Conjunto redundante de discos independientes."
+              },
+              {
+                "term": "Paridad",
+                "def": "XOR que permite reconstruir datos."
+              },
+              {
+                "term": "IOPS",
+                "def": "Operaciones de E/S por segundo."
+              },
+              {
+                "term": "Compuerta flotante",
+                "def": "Retiene electrones en la memoria flash."
+              }
+            ],
+            "exam_traps": [
+              "<b>RAID 0 no tiene redundancia</b>.",
+              "RAID 5 tolera <b>1</b> disco; RAID 6, <b>2</b>.",
+              "RAID 5 <b>distribuye</b> la paridad; RAID 4 la <b>dedica</b> a un disco.",
+              "En flash, electrones atrapados = <b>0</b>.",
+              "Los CD usan <b>una sola pista en espiral</b>; los HDD, pistas concéntricas.",
+              "La lectura asigna el ECC del CD al modo 2 y datos al modo 1; en Stallings es al revés (el <b>modo 1</b> lleva ECC)."
+            ]
+          },
+          {
+            "id": "L3",
+            "title": "Lectura 3: Conversión analógica/digital",
+            "summary": "Señales analógicas y digitales, PCM (muestreo, cuantificación, codificación), teorema de Nyquist y cálculo de la tasa de bits.",
+            "detail": [
+              {
+                "title": "1. Analógico y digital",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Señal</th><th>Característica</th><th>Ejemplo</th></tr><tr><td class=\"t\">Analógica</td><td>Continua: <b>infinitos valores</b></td><td>Voz, música, temperatura</td></tr><tr><td class=\"t\">Digital</td><td>Discreta</td><td>1 = 5 V, 0 = 0 V</td></tr></table>",
+                  "Cadena: <b>transductor</b> (magnitud física → señal eléctrica) → <b>acondicionador</b> (amplifica, filtra) → <b>conversor A/D</b> (bits). El camino inverso lo hace el <b>DAC</b>."
+                ]
+              },
+              {
+                "title": "2. PCM",
+                "points": [
+                  "La técnica más usada es <b>PCM</b> (modulación por codificación de pulsos). Tiene tres pasos en serie:",
+                  "<svg viewBox=\"0 0 560 80\" style=\"max-width:560px;width:100%;display:block;margin:6px auto\" font-family=\"Segoe UI, Arial, sans-serif\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect x=\"5\" y=\"16\" width=\"110\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"60.0\" y=\"36.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">Señal</text><text x=\"60.0\" y=\"50.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">analógica</text><rect x=\"150\" y=\"16\" width=\"100\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"200.0\" y=\"43.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">1. Muestreo</text><rect x=\"285\" y=\"16\" width=\"115\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"342.5\" y=\"43.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">2. Cuantificación</text><rect x=\"435\" y=\"16\" width=\"115\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"492.5\" y=\"36.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">3. Codificación</text><text x=\"492.5\" y=\"50.2\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\">(0 y 1)</text><line x1=\"115\" y1=\"39\" x2=\"150\" y2=\"39\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"250\" y1=\"39\" x2=\"285\" y2=\"39\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/><line x1=\"400\" y1=\"39\" x2=\"435\" y2=\"39\" stroke=\"currentColor\" stroke-width=\"1.4\" marker-end=\"url(#ar)\"/></svg>"
+                ]
+              },
+              {
+                "title": "3. Muestreo",
+                "points": [
+                  "Se toman muestras a intervalos constantes.",
+                  "<b>Teorema de Nyquist:</b> para reconstruir la señal, la frecuencia de muestreo debe ser <b>al menos el doble de la frecuencia máxima</b>: f<sub>s</sub> ≥ 2 × f<sub>máx</sub>, con T<sub>s</sub> = 1/f<sub>s</sub>. La señal debe tener <b>ancho de banda limitado</b>.",
+                  "<table class=\"enum-table wide\"><tr><th>Técnica</th><th>Cómo es</th></tr><tr><td class=\"t\">Natural</td><td>La muestra <b>sigue</b> el nivel de la señal durante el pulso</td></tr><tr><td class=\"t\">Cresta plana</td><td>La muestra <b>se mantiene</b> en el nivel inicial (circuito de muestreo y retención)</td></tr></table>"
+                ]
+              },
+              {
+                "title": "4. Cuantificación",
+                "points": [
+                  "Convierte infinitas amplitudes en <b>niveles definidos</b>: (1) se divide el rango en intervalos y (2) cada muestra toma el valor del <b>punto medio</b> de su intervalo.",
+                  "<b>Δ = (V<sub>máx</sub> − V<sub>mín</sub>) / L.</b> Ejemplo: de −20 a +20 V con 8 niveles → Δ = 5 V. Muestra −6,1 V: −6,1/5 = −1,22 → punto medio −1,50 → nivel <b>2</b> → 010.",
+                  "<b>N = 2<sup>n</sup></b> niveles con n bits por muestra. Voz: normalmente <b>256</b> niveles (8 bits); video: miles.",
+                  "El <b>error de cuantificación</b> genera <b>ruido de cuantificación</b>; baja al aumentar los niveles, pero <b>nunca se elimina</b>. <b>S/N (dB) = 1,76 + 6,02 n</b>."
+                ]
+              },
+              {
+                "title": "5. Codificación",
+                "points": [
+                  "A cada muestra se le asigna un código binario. <b>Tasa de bits: v<sub>t</sub> (bps) = f<sub>s</sub> × n</b>.",
+                  "Ejemplo (voz telefónica): f<sub>máx</sub> = 4.000 Hz → f<sub>s</sub> = 8.000 Hz; n = 8 → <b>64.000 bps</b>; S/N = 1,76 + 48,16 = <b>49,92 dB</b>."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "Transductor",
+                "def": "Convierte una magnitud física en señal eléctrica."
+              },
+              {
+                "term": "PCM",
+                "def": "Muestreo + cuantificación + codificación."
+              },
+              {
+                "term": "Nyquist",
+                "def": "Muestrear al menos al doble de la frecuencia máxima."
+              },
+              {
+                "term": "Error de cuantificación",
+                "def": "Diferencia entre valor real y cuantificado."
+              },
+              {
+                "term": "Tasa de bits",
+                "def": "Frecuencia de muestreo × bits por muestra."
+              }
+            ],
+            "exam_traps": [
+              "El orden es <b>muestreo → cuantificación → codificación</b>.",
+              "Nyquist: el <b>doble</b> de la frecuencia <b>máxima</b>.",
+              "El error de cuantificación <b>disminuye pero no desaparece</b>.",
+              "N son los niveles y n los bits: <b>N = 2<sup>n</sup></b>.",
+              "El texto de la lectura dice que 16,2 V está más cerca del nivel 6; en la tabla de la figura le corresponde el código <b>7</b> (16,2/5 = 3,24 → 3,50)."
+            ]
+          },
+          {
+            "id": "L4",
+            "title": "Lectura 4: Dispositivos de audio y video",
+            "summary": "Tarjetas de sonido, digitalización de imágenes, modelos de color y características de las pantallas.",
+            "detail": [
+              {
+                "title": "1. Tarjeta de sonido",
+                "points": [
+                  "Procesa el sonido y <b>libera a la CPU y a la RAM</b>. Tiene <b>ADC</b> (analógico → digital), <b>DAC</b> (digital → analógico) y, en general, <b>DSP</b> (procesador de señal).",
+                  "<table class=\"enum-table wide\"><tr><th>Característica</th><th>Detalle</th></tr><tr><td class=\"t\">Bits</td><td>Calidad con que muestrea. 16 bits alcanzan para el oído humano</td></tr><tr><td class=\"t\">Frecuencia de muestreo</td><td><b>44,1 kHz</b> = calidad de CD</td></tr><tr><td class=\"t\">Voces</td><td>Cantidad de sonidos simultáneos</td></tr><tr><td class=\"t\">Full duplex</td><td>Graba y reproduce a la vez (videoconferencias)</td></tr></table>",
+                  "<table class=\"enum-table wide\"><tr><th>Canales</th><th>Detalle</th></tr><tr><td class=\"t\">2.1 estéreo</td><td>Dos canales; la más básica</td></tr><tr><td class=\"t\">Cuadrafónica (4.1 / 5.1)</td><td>Dos salidas; sonido envolvente 3D; suele traer S/PDIF</td></tr><tr><td class=\"t\">Dolby Digital 5.1</td><td><b>6 canales</b>: 5 de alta frecuencia y 1 de efectos de baja</td></tr><tr><td class=\"t\">6.1 y 7.1</td><td>Más canales; 7.1 da 360°</td></tr></table>",
+                  "<b>Conexiones:</b> línea, micrófono, salida amplificada, <b>mini jack</b> (los dos canales juntos), <b>RCA</b> (canales separados: más calidad) y <b>MIDI</b> (instrumentos digitales)."
+                ]
+              },
+              {
+                "title": "2. Video e imagen digital",
+                "points": [
+                  "La imagen se divide en <b>píxeles</b> (<i>picture element</i>), que forman una matriz. <b>Más píxeles = mejor representación y más memoria.</b> A cada píxel se le asigna un patrón de bits: 1 bit alcanza para blanco y negro puros; grises y colores necesitan más.",
+                  "<b>Tamaño de una imagen = ancho × alto × bits por píxel.</b> Ej.: 1920 × 1080 × 24 bits = 49.766.400 bits ≈ 5,93 MB.",
+                  "<table class=\"enum-table wide\"><tr><th>Modelo</th><th>Colores</th><th>Uso típico</th></tr><tr><td class=\"t\">RGB</td><td>Rojo, verde, azul</td><td>Pantallas</td></tr><tr><td class=\"t\">YCM</td><td>Amarillo, cian, magenta</td><td>Impresoras</td></tr></table>"
+                ]
+              },
+              {
+                "title": "3. Pantallas",
+                "points": [
+                  "<table class=\"enum-table wide\"><tr><th>Característica</th><th>Qué mide</th></tr><tr><td class=\"t\">Tamaño</td><td>Diagonal en <b>pulgadas</b></td></tr><tr><td class=\"t\">Resolución</td><td>Cantidad de píxeles. Full HD = <b>1920 × 1080</b></td></tr><tr><td class=\"t\">Relación de aspecto</td><td>Ancho : alto (16:9, 16:10, 21:9)</td></tr><tr><td class=\"t\">Tipo de panel</td><td>CRT, LCD, LED, OLED</td></tr><tr><td class=\"t\">Brillo y contraste</td><td>Mínimos: 200 cd/m², 850:1 y ángulo de 176°</td></tr><tr><td class=\"t\">Tiempo de respuesta</td><td>Lo que tarda un píxel en <b>cambiar</b> de color; los rápidos, ≈ 1 ms</td></tr><tr><td class=\"t\">Tasa de refresco</td><td>Veces por segundo que se <b>redibuja</b> la imagen: 60 a 240 Hz</td></tr></table>",
+                  "<b>OLED:</b> cada píxel emite luz propia (negros puros), pero puede «quemarse». <b>Mini LED</b> (100 a 200 micras): retroiluminación con más zonas. <b>Micro LED</b> (menos de 100 micras): los propios LED RGB forman cada píxel."
+                ]
+              }
+            ],
+            "key_concepts": [
+              {
+                "term": "ADC / DAC",
+                "def": "Conversores analógico-digital / digital-analógico."
+              },
+              {
+                "term": "DSP",
+                "def": "Procesador de señal digital."
+              },
+              {
+                "term": "Píxel",
+                "def": "Elemento mínimo de la imagen."
+              },
+              {
+                "term": "Resolución",
+                "def": "Cantidad de píxeles mostrados."
+              },
+              {
+                "term": "Relación de aspecto",
+                "def": "Proporción ancho:alto."
+              },
+              {
+                "term": "Tasa de refresco",
+                "def": "Veces por segundo que se redibuja la imagen."
+              }
+            ],
+            "exam_traps": [
+              "Tiempo de respuesta (<b>ms</b>) y tasa de refresco (<b>Hz</b>) son cosas distintas.",
+              "RCA separa los canales; el <b>mini jack</b> los lleva juntos.",
+              "Dolby 5.1 usa <b>6</b> canales.",
+              "Mini LED es <b>retroiluminación</b>; en Micro LED los LED <b>son</b> los píxeles.",
+              "La lectura dice que 16 bits distinguen 32.000 matices; en rigor son 2<sup>16</sup> = 65.536 valores."
+            ]
+          }
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "EJ1",
+        "title": "Conversión de bases y BCD",
+        "scenario": "Pasar 45 decimal a binario, octal, hexadecimal, BCD 8421, exceso 3 y Aiken.",
+        "analysis": "Para binario se divide por 2 y se leen los restos de abajo hacia arriba. Octal y hexadecimal salen de agrupar el binario. Los códigos BCD trabajan dígito por dígito.",
+        "resolution_steps": [
+          "Binario: 45 = 32 + 8 + 4 + 1 → <b>101101</b>",
+          "Octal: 101 101 → <b>55</b>",
+          "Hexadecimal: 0010 1101 → <b>2D</b>",
+          "BCD 8421: 4 = 0100, 5 = 0101 → <b>0100 0101</b>",
+          "Exceso 3: 4+3 = 0111, 5+3 = 1000 → <b>0111 1000</b>",
+          "Aiken 2421: 4 = 0100, 5 = 1011 → <b>0100 1011</b>"
+        ]
+      },
+      {
+        "id": "EJ2",
+        "title": "Complemento a 2 y overflow",
+        "scenario": "Con 8 bits, representar −20 y calcular 50 − 20. Además, indicar qué pasa al sumar 100 + 50.",
+        "analysis": "En complemento a 2 la resta se hace sumando el complemento. El rango con 8 bits es −128 a +127.",
+        "resolution_steps": [
+          "20 = 0001 0100; invertido 1110 1011; + 1 = <b>1110 1100</b> (−20)",
+          "50 = 0011 0010. Suma: 0011 0010 + 1110 1100 = 1 0001 1110; se descarta el acarreo → <b>0001 1110 = 30</b>",
+          "100 + 50 = 150 supera +127 → <b>overflow</b>: se lee −106 y se activa la bandera"
+        ]
+      },
+      {
+        "id": "EJ3",
+        "title": "Tiempo medio de acceso a memoria caché",
+        "scenario": "Sobre 2.000 accesos hubo 80 fallos. Un acierto tarda 4 ns y un fallo 104 ns. Calcular el tiempo medio.",
+        "analysis": "Se calcula la tasa de fallos y se pondera cada tiempo.",
+        "resolution_steps": [
+          "T<sub>f</sub> = 80 / 2.000 = <b>4 %</b>; T<sub>e</sub> = 96 %",
+          "t<sub>m</sub> = 0,04 × 104 + 0,96 × 4 = 4,16 + 3,84 = <b>8 ns</b>",
+          "La tasa es menor al 10 %: es aceptable"
+        ]
+      },
+      {
+        "id": "EJ4",
+        "title": "Disco rígido: capacidad y tiempo de acceso",
+        "scenario": "Disco de 4 superficies, 10.000 pistas por superficie, 500 sectores por pista de 512 B, 7.200 RPM, búsqueda media 8 ms y transferencia de 100 MB/s (10⁸ B/s).",
+        "analysis": "La capacidad es el producto de los cuatro datos y el tiempo de acceso, la suma de los tres tiempos.",
+        "resolution_steps": [
+          "Capacidad: 4 × 10.000 × 500 × 512 = <b>10.240.000.000 B</b> (≈ 9,54 GiB)",
+          "Latencia: 30 / 7.200 = <b>4,17 ms</b>",
+          "Transferencia de un sector: 512 / 10⁸ = 0,00512 ms",
+          "Acceso: 8 + 4,17 + 0,005 ≈ <b>12,17 ms</b>"
+        ]
+      },
+      {
+        "id": "EJ5",
+        "title": "Sistema de archivos: slack",
+        "scenario": "Un archivo de 1.800 bytes se guarda en FAT12 (clúster de 512 B), FAT16 (2 KB) y FAT32 (4 KB). ¿Cuánto se desperdicia en cada caso?",
+        "analysis": "Se calcula cuántos clústeres enteros ocupa y se resta el tamaño real.",
+        "resolution_steps": [
+          "FAT12: 4 clústeres = 2.048 → <b>248 B</b>",
+          "FAT16: 1 clúster = 2.048 → <b>248 B</b>",
+          "FAT32: 1 clúster = 4.096 → <b>2.296 B</b>"
+        ]
+      },
+      {
+        "id": "EJ6",
+        "title": "Elección de RAID",
+        "scenario": "Con 6 discos de 4 TB, comparar capacidad útil y tolerancia a fallas en RAID 0, 10, 5 y 6.",
+        "analysis": "Cada nivel intercambia capacidad por redundancia.",
+        "resolution_steps": [
+          "RAID 0: <b>24 TB</b>, no tolera fallas",
+          "RAID 10: <b>12 TB</b>, tolera 1 por par",
+          "RAID 5: (6−1) × 4 = <b>20 TB</b>, tolera 1",
+          "RAID 6: (6−2) × 4 = <b>16 TB</b>, tolera 2"
+        ]
+      },
+      {
+        "id": "EJ7",
+        "title": "Digitalización PCM",
+        "scenario": "Digitalizar audio con frecuencia máxima de 15 kHz usando 256 niveles. Calcular muestreo mínimo, bits por muestra, tasa de bits y S/N.",
+        "analysis": "Se aplican en orden Nyquist, N = 2ⁿ, v = fs × n y la fórmula de señal a ruido.",
+        "resolution_steps": [
+          "f<sub>s</sub> = 2 × 15.000 = <b>30.000 Hz</b>",
+          "256 = 2<sup>8</sup> → <b>8 bits</b>",
+          "v = 30.000 × 8 = <b>240.000 bps</b>",
+          "S/N = 1,76 + 6,02 × 8 = <b>49,92 dB</b>"
+        ]
+      }
+    ],
+    "flashcards": [
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Sistema posicional?",
+        "back": "Sistema donde el valor de cada dígito depende de su posición (potencias de la base).",
+        "detail": "Módulo 1 · Lectura 1"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Bit?",
+        "back": "Dígito binario; mínima unidad de información.",
+        "detail": "Módulo 1 · Lectura 1"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Nibble?",
+        "back": "Grupo de 4 bits.",
+        "detail": "Módulo 1 · Lectura 1"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Circuito integrado?",
+        "back": "Circuito completo fabricado en una sola pieza de semiconductor.",
+        "detail": "Módulo 1 · Lectura 2"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Ley de Moore?",
+        "back": "La cantidad de transistores por CI se duplica cada dos años.",
+        "detail": "Módulo 1 · Lectura 2"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Compuerta lógica?",
+        "back": "Circuito que implementa una operación booleana.",
+        "detail": "Módulo 1 · Lectura 2"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Programa almacenado?",
+        "back": "Instrucciones y datos conviven en la misma memoria.",
+        "detail": "Módulo 1 · Lectura 3"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: ALU?",
+        "back": "Unidad aritmético-lógica.",
+        "detail": "Módulo 1 · Lectura 3"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Unidad de control?",
+        "back": "Decodifica y coordina.",
+        "detail": "Módulo 1 · Lectura 3"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Frecuencia?",
+        "back": "Ciclos por segundo; se mide en Hz.",
+        "detail": "Módulo 1 · Lectura 4"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Firmware?",
+        "back": "Software grabado físicamente en hardware.",
+        "detail": "Módulo 1 · Lectura 4"
+      },
+      {
+        "cat": "M1",
+        "front": "¿Qué es / qué significa: Volátil?",
+        "back": "Pierde el contenido sin energía.",
+        "detail": "Módulo 1 · Lectura 4"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Motherboard?",
+        "back": "Placa que interconecta todos los componentes.",
+        "detail": "Módulo 2 · Lectura 1"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Chipset?",
+        "back": "Northbridge + southbridge.",
+        "detail": "Módulo 2 · Lectura 1"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Clock?",
+        "back": "Reloj que sincroniza los componentes.",
+        "detail": "Módulo 2 · Lectura 1"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Interfaz?",
+        "back": "Puerto que comunica dispositivos con la motherboard.",
+        "detail": "Módulo 2 · Lectura 2"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: IDE/ATA?",
+        "back": "Paralela, maestro/esclavo.",
+        "detail": "Módulo 2 · Lectura 2"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: SCSI?",
+        "back": "Paralela con protocolo propio; servidores.",
+        "detail": "Módulo 2 · Lectura 2"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Bus?",
+        "back": "Sistema digital compartido que transfiere datos.",
+        "detail": "Módulo 2 · Lectura 3"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Ancho de bus?",
+        "back": "Cantidad de líneas.",
+        "detail": "Módulo 2 · Lectura 3"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Arbitraje?",
+        "back": "Decide quién usa el bus.",
+        "detail": "Módulo 2 · Lectura 3"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Módulo de E/S?",
+        "back": "Intermediario entre bus y periféricos.",
+        "detail": "Módulo 2 · Lectura 4"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Transductor?",
+        "back": "Convierte un tipo de señal en otro.",
+        "detail": "Módulo 2 · Lectura 4"
+      },
+      {
+        "cat": "M2",
+        "front": "¿Qué es / qué significa: Interrupción?",
+        "back": "Aviso que suspende el programa en curso.",
+        "detail": "Módulo 2 · Lectura 4"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Hyper-Threading?",
+        "back": "Dos núcleos lógicos por núcleo físico.",
+        "detail": "Módulo 3 · Lectura 1"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: MMU?",
+        "back": "Traduce direcciones virtuales a físicas.",
+        "detail": "Módulo 3 · Lectura 1"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: FPU?",
+        "back": "Unidad de punto flotante.",
+        "detail": "Módulo 3 · Lectura 1"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Ciclo de instrucción?",
+        "back": "Cuatro fases que ejecutan una instrucción.",
+        "detail": "Módulo 3 · Lectura 2"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Pipeline?",
+        "back": "Ejecución solapada de instrucciones por etapas.",
+        "detail": "Módulo 3 · Lectura 2"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Microoperación?",
+        "back": "Operación elemental de un ciclo de reloj.",
+        "detail": "Módulo 3 · Lectura 2"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Acierto / fallo?",
+        "back": "El dato está / no está en la caché.",
+        "detail": "Módulo 3 · Lectura 3"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Proximidad referencial?",
+        "back": "Tendencia a reutilizar datos cercanos.",
+        "detail": "Módulo 3 · Lectura 3"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Línea?",
+        "back": "Bloque de la caché más su etiqueta.",
+        "detail": "Módulo 3 · Lectura 3"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: CISC?",
+        "back": "Conjunto de instrucciones amplio y complejo.",
+        "detail": "Módulo 3 · Lectura 4"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: RISC?",
+        "back": "Conjunto de instrucciones reducido y simple.",
+        "detail": "Módulo 3 · Lectura 4"
+      },
+      {
+        "cat": "M3",
+        "front": "¿Qué es / qué significa: Load/Store?",
+        "back": "Solo LOAD y STORE acceden a memoria.",
+        "detail": "Módulo 3 · Lectura 4"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Sistema de archivos?",
+        "back": "Estructura para organizar datos en un medio.",
+        "detail": "Módulo 4 · Lectura 1"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Partición?",
+        "back": "División de una unidad física con su propio sistema de archivos.",
+        "detail": "Módulo 4 · Lectura 1"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Sector?",
+        "back": "Unidad física, 512 B.",
+        "detail": "Módulo 4 · Lectura 1"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Latencia rotacional?",
+        "back": "Tiempo hasta que el sector pasa bajo el cabezal.",
+        "detail": "Módulo 4 · Lectura 2"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Tiempo de búsqueda?",
+        "back": "Tiempo de mover el brazo a la pista.",
+        "detail": "Módulo 4 · Lectura 2"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: RAID?",
+        "back": "Conjunto redundante de discos independientes.",
+        "detail": "Módulo 4 · Lectura 2"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Transductor?",
+        "back": "Convierte una magnitud física en señal eléctrica.",
+        "detail": "Módulo 4 · Lectura 3"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: PCM?",
+        "back": "Muestreo + cuantificación + codificación.",
+        "detail": "Módulo 4 · Lectura 3"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Nyquist?",
+        "back": "Muestrear al menos al doble de la frecuencia máxima.",
+        "detail": "Módulo 4 · Lectura 3"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: ADC / DAC?",
+        "back": "Conversores analógico-digital / digital-analógico.",
+        "detail": "Módulo 4 · Lectura 4"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: DSP?",
+        "back": "Procesador de señal digital.",
+        "detail": "Módulo 4 · Lectura 4"
+      },
+      {
+        "cat": "M4",
+        "front": "¿Qué es / qué significa: Píxel?",
+        "back": "Elemento mínimo de la imagen.",
+        "detail": "Módulo 4 · Lectura 4"
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "prompt": "¿Cuánto vale 1101 en binario expresado en decimal?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "15",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "11",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "13",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "14",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "13"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "Sistemas posicionales",
+        "priority": "ALTA",
+        "explanation": "8 + 4 + 0 + 1 = <b>13</b>: se suma cada dígito por la potencia de 2 de su posición.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 2,
+        "prompt": "El número binario 10101111 equivale en hexadecimal a:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "FA",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "BF",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "A7",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "AF",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "AF"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "Hexadecimal",
+        "priority": "ALTA",
+        "explanation": "Se agrupa de a 4 bits: 1010 = A y 1111 = F, o sea <b>AF</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 3,
+        "prompt": "¿Cuántos caracteres puede representar el código ASCII estándar?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "256, porque usa 8 bits",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "128, porque usa 7 bits",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Más de 50.000, porque usa 32 bits",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "64, porque usa 6 bits",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "128, porque usa 7 bits"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "ASCII",
+        "priority": "ALTA",
+        "explanation": "ASCII usa <b>7 bits</b>: 2<sup>7</sup> = 128. Con 8 bits (256) es el <b>extendido</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 4,
+        "prompt": "¿Cómo se representa el 15 decimal en BCD 8421?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "0001 1011",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "0100 1000",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "0001 0101",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "0000 1111",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "0001 0101"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "BCD",
+        "priority": "ALTA",
+        "explanation": "BCD codifica cada dígito: 1 = 0001 y 5 = 0101. 0000 1111 es binario puro, 0100 1000 es exceso 3 y 0001 1011 es Aiken.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 5,
+        "prompt": "¿Cómo se obtiene el código BCD exceso 3?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Invirtiendo los bits del complemento a 9",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Sumando 3 en binario a cada cifra codificada en BCD natural",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Sumando 3 al número decimal completo y pasándolo a binario",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Multiplicando cada cifra por 3",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Sumando 3 en binario a cada cifra codificada en BCD natural"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "BCD",
+        "priority": "ALTA",
+        "explanation": "A partir del BCD natural se le <b>suma 0011 a cada cifra</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 6,
+        "prompt": "¿Cómo se llama un grupo de 4 bits?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Octeto",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Palabra",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Nibble",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Byte",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Nibble"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "Unidades",
+        "priority": "ALTA",
+        "explanation": "El <b>nibble</b> es medio byte y alcanza para un dígito decimal o hexadecimal.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 7,
+        "prompt": "A mayor cantidad de símbolos de un sistema de numeración, más dígitos se necesitan para escribir el mismo número.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "Sistemas",
+        "priority": "ALTA",
+        "explanation": "Es al revés: con <b>más símbolos hacen falta menos dígitos</b> (566770 son 20 dígitos en binario y 5 en hexadecimal).",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 8,
+        "prompt": "¿Cuáles son los formatos de transformación de Unicode? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "UTF-16",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "UTF-32",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "UTF-64",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "ASCII-7",
+            "is_correct": false
+          },
+          {
+            "index": 4,
+            "text": "UTF-8",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          0,
+          1,
+          4
+        ],
+        "correct_answers": [
+          "UTF-16",
+          "UTF-32",
+          "UTF-8"
+        ],
+        "module": "M1",
+        "lecture": "L1",
+        "lecture_name": "Módulo 1 - Lectura 1: Sistemas de numeración y codificación",
+        "topic": "Unicode",
+        "priority": "ALTA",
+        "explanation": "Unicode tiene tres formatos: <b>UTF-8, UTF-16 y UTF-32</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L1"
+      },
+      {
+        "id": 9,
+        "prompt": "¿Qué compuerta da 1 solo cuando todas sus entradas son 1?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "OR",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "XOR",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "AND",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "NOR",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "AND"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Compuertas",
+        "priority": "ALTA",
+        "explanation": "<b>AND</b> multiplica los valores binarios: basta un 0 para que la salida sea 0.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 10,
+        "prompt": "Con A=1 y B=1, ¿qué compuerta entrega 0?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "OR",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "IF",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "AND",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "XOR",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "XOR"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Compuertas",
+        "priority": "ALTA",
+        "explanation": "<b>XOR</b> da 1 solo con entradas distintas; con dos unos da 0. OR y AND dan 1.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 11,
+        "prompt": "¿Qué diferencia a un circuito secuencial de uno combinacional?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "No puede usar reloj",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Su salida depende también de la evolución anterior del circuito",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Su salida depende únicamente de las entradas actuales",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "No utiliza compuertas lógicas",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Su salida depende también de la evolución anterior del circuito"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Circuitos",
+        "priority": "ALTA",
+        "explanation": "El combinacional depende solo de las entradas; el <b>secuencial tiene memoria</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 12,
+        "prompt": "En un flip-flop RS con CP=1, ¿qué combinación está prohibida?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "S=0 y R=1",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "S=0 y R=0",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "S=1 y R=0",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "S=1 y R=1",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "S=1 y R=1"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Flip-flop",
+        "priority": "ALTA",
+        "explanation": "Con S=R=1 el estado siguiente queda <b>indeterminado</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 13,
+        "prompt": "Con S=1, R=0 y CP=1, el flip-flop RS pasa al estado:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Sin cambio",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Indeterminado",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "SET",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "CLEAR",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "SET"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Flip-flop",
+        "priority": "ALTA",
+        "explanation": "S=1 y R=0 con pulso de reloj produce el <b>SET</b> (Q=1).",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 14,
+        "prompt": "¿Qué afirma la Ley de Moore?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "La frecuencia del reloj se duplica cada año",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "El consumo se duplica cada diez años",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "La cantidad de transistores por circuito integrado se duplica cada dos años",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "El costo de la memoria se reduce a la mitad cada mes",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "La cantidad de transistores por circuito integrado se duplica cada dos años"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Ley de Moore",
+        "priority": "ALTA",
+        "explanation": "Gordon Moore lo enunció en <b>1965</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 15,
+        "prompt": "¿Cuáles son tipos de registro? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Contadores",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "De arbitraje",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "De desplazamiento",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Paralelo-paralelo",
+            "is_correct": true
+          },
+          {
+            "index": 4,
+            "text": "De paridad",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0,
+          2,
+          3
+        ],
+        "correct_answers": [
+          "Contadores",
+          "De desplazamiento",
+          "Paralelo-paralelo"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Registros",
+        "priority": "ALTA",
+        "explanation": "Paralelo-paralelo transfieren, contadores cuentan eventos y los de desplazamiento permiten operaciones aritméticas.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 16,
+        "prompt": "Los circuitos secuenciales asincrónicos son los más usados en computadoras porque son muy estables.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M1",
+        "lecture": "L2",
+        "lecture_name": "Módulo 1 - Lectura 2: Circuitos digitales",
+        "topic": "Secuenciales",
+        "priority": "ALTA",
+        "explanation": "Tienden a ser <b>inestables</b>, por eso se usan los <b>sincrónicos</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L2"
+      },
+      {
+        "id": 17,
+        "prompt": "¿Cuáles son las partes de la arquitectura de Von Neumann? (4 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Memoria",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Unidad de control",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Unidad aritmético-lógica",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "BIOS",
+            "is_correct": false
+          },
+          {
+            "index": 4,
+            "text": "Placa de video",
+            "is_correct": false
+          },
+          {
+            "index": 5,
+            "text": "Dispositivos de entrada/salida",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "correct_answers": [
+          "Memoria",
+          "Unidad de control",
+          "Unidad aritmético-lógica",
+          "Dispositivos de entrada/salida"
+        ],
+        "module": "M1",
+        "lecture": "L3",
+        "lecture_name": "Módulo 1 - Lectura 3: Arquitectura clásica de un computador",
+        "topic": "Von Neumann",
+        "priority": "ALTA",
+        "explanation": "Las cuatro unidades funcionales son <b>memoria, ALU, UC y E/S</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L3"
+      },
+      {
+        "id": 18,
+        "prompt": "¿Cuál es el fundamento principal del modelo de Von Neumann?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Cambiar el programa almacenado sin necesidad de modificar el hardware",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Reemplazar el sistema binario por el decimal",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Usar memorias separadas para datos e instrucciones",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Eliminar la unidad de control",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Cambiar el programa almacenado sin necesidad de modificar el hardware"
+        ],
+        "module": "M1",
+        "lecture": "L3",
+        "lecture_name": "Módulo 1 - Lectura 3: Arquitectura clásica de un computador",
+        "topic": "Von Neumann",
+        "priority": "ALTA",
+        "explanation": "El <b>programa almacenado</b>: instrucciones y datos se tratan igual y se guardan en la misma memoria.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L3"
+      },
+      {
+        "id": 19,
+        "prompt": "¿Qué contiene el contador de programa?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "La cantidad de programas abiertos",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "El resultado de la ALU",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "La dirección de la próxima instrucción",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "La instrucción que se está ejecutando",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "La dirección de la próxima instrucción"
+        ],
+        "module": "M1",
+        "lecture": "L3",
+        "lecture_name": "Módulo 1 - Lectura 3: Arquitectura clásica de un computador",
+        "topic": "Registros",
+        "priority": "ALTA",
+        "explanation": "El <b>PC</b> tiene la dirección de la siguiente; la instrucción en curso está en el <b>IR</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L3"
+      },
+      {
+        "id": 20,
+        "prompt": "¿Qué unidad de la CPU convierte las instrucciones a microcódigo?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "ALU",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Unidad de prebúsqueda",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Unidad de ejecución",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Unidad de decodificación",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Unidad de decodificación"
+        ],
+        "module": "M1",
+        "lecture": "L3",
+        "lecture_name": "Módulo 1 - Lectura 3: Arquitectura clásica de un computador",
+        "topic": "CPU",
+        "priority": "ALTA",
+        "explanation": "La <b>decodificación</b> las pasa a un lenguaje de menor nivel.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L3"
+      },
+      {
+        "id": 21,
+        "prompt": "¿Cuál de estos dispositivos es de entrada y de salida?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Placa de red",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Impresora",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Teclado",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Micrófono",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Placa de red"
+        ],
+        "module": "M1",
+        "lecture": "L3",
+        "lecture_name": "Módulo 1 - Lectura 3: Arquitectura clásica de un computador",
+        "topic": "E/S",
+        "priority": "ALTA",
+        "explanation": "La <b>placa de red</b> recibe y envía. Teclado y micrófono son de entrada; la impresora, de salida.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L3"
+      },
+      {
+        "id": 22,
+        "prompt": "¿Cuál era el problema de los autómatas previos?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Consumían demasiada memoria",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Solo podían hacer la tarea para la que fueron construidos",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Necesitaban internet",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "No eran precisos",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Solo podían hacer la tarea para la que fueron construidos"
+        ],
+        "module": "M1",
+        "lecture": "L3",
+        "lecture_name": "Módulo 1 - Lectura 3: Arquitectura clásica de un computador",
+        "topic": "Autómatas",
+        "priority": "ALTA",
+        "explanation": "Cualquier cambio exigía <b>recalibrar o construir otro</b> autómata.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L3"
+      },
+      {
+        "id": 23,
+        "prompt": "Una instrucción puede modificar el contador de programa, lo que permite repeticiones y decisiones.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Verdadero"
+        ],
+        "module": "M1",
+        "lecture": "L3",
+        "lecture_name": "Módulo 1 - Lectura 3: Arquitectura clásica de un computador",
+        "topic": "CPU",
+        "priority": "ALTA",
+        "explanation": "Así funcionan los <b>saltos</b>: cambian el PC en forma incondicional o según una condición.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L3"
+      },
+      {
+        "id": 24,
+        "prompt": "¿Cuántos bytes tiene 1 KB según la convención usada en la lectura?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "512",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "1000",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "1048",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "1024",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "1024"
+        ],
+        "module": "M1",
+        "lecture": "L4",
+        "lecture_name": "Módulo 1 - Lectura 4: Memorias",
+        "topic": "Capacidad",
+        "priority": "ALTA",
+        "explanation": "2<sup>10</sup> = <b>1024</b>. En prefijos IEC se llama kibibyte (KiB).",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L4"
+      },
+      {
+        "id": 25,
+        "prompt": "¿De qué está construida la memoria DRAM?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Platos magnéticos",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Capacitores que necesitan recarga constante",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Celdas con compuerta flotante",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Transistores que no necesitan recarga",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Capacitores que necesitan recarga constante"
+        ],
+        "module": "M1",
+        "lecture": "L4",
+        "lecture_name": "Módulo 1 - Lectura 4: Memorias",
+        "topic": "RAM",
+        "priority": "ALTA",
+        "explanation": "La DRAM usa <b>capacitores</b> (barata y más lenta); la SRAM usa <b>transistores</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L4"
+      },
+      {
+        "id": 26,
+        "prompt": "¿Qué factores definen la jerarquía de memorias? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Velocidad de acceso",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Costo",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Permanencia de los datos",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Color del módulo",
+            "is_correct": false
+          },
+          {
+            "index": 4,
+            "text": "Marca del fabricante",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0,
+          1,
+          2
+        ],
+        "correct_answers": [
+          "Velocidad de acceso",
+          "Costo",
+          "Permanencia de los datos"
+        ],
+        "module": "M1",
+        "lecture": "L4",
+        "lecture_name": "Módulo 1 - Lectura 4: Memorias",
+        "topic": "Jerarquía",
+        "priority": "ALTA",
+        "explanation": "Los tres factores son <b>permanencia, velocidad y costo</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L4"
+      },
+      {
+        "id": 27,
+        "prompt": "¿De qué tecnología deriva la memoria Flash?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "EEPROM",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "SDRAM",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "SRAM",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "DRAM",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "EEPROM"
+        ],
+        "module": "M1",
+        "lecture": "L4",
+        "lecture_name": "Módulo 1 - Lectura 4: Memorias",
+        "topic": "Flash",
+        "priority": "ALTA",
+        "explanation": "Toshiba la desarrolló en 1984 a partir de la <b>EEPROM</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L4"
+      },
+      {
+        "id": 28,
+        "prompt": "¿Qué significa que una memoria sea DDR?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Que transfiere datos a doble tasa",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Que tiene doble capacidad",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Que no es volátil",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Que es asíncrona",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Que transfiere datos a doble tasa"
+        ],
+        "module": "M1",
+        "lecture": "L4",
+        "lecture_name": "Módulo 1 - Lectura 4: Memorias",
+        "topic": "DDR",
+        "priority": "ALTA",
+        "explanation": "<i>Double Data Rate</i>: <b>doble tasa de transferencia</b> respecto del reloj.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L4"
+      },
+      {
+        "id": 29,
+        "prompt": "El software grabado físicamente en hardware se denomina:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Kernel",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Middleware",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Driver",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Firmware",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Firmware"
+        ],
+        "module": "M1",
+        "lecture": "L4",
+        "lecture_name": "Módulo 1 - Lectura 4: Memorias",
+        "topic": "ROM",
+        "priority": "ALTA",
+        "explanation": "La ROM contiene <b>firmware</b>, por ejemplo la BIOS.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L4"
+      },
+      {
+        "id": 30,
+        "prompt": "La memoria RAM conserva los datos cuando se corta la energía.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M1",
+        "lecture": "L4",
+        "lecture_name": "Módulo 1 - Lectura 4: Memorias",
+        "topic": "RAM",
+        "priority": "ALTA",
+        "explanation": "La RAM es <b>volátil</b>: pierde el contenido sin tensión.",
+        "source": "LECTURAS_ARQ",
+        "material": "M1 L4"
+      },
+      {
+        "id": 31,
+        "prompt": "¿Con qué se comunica directamente el northbridge?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Solo con los puertos USB",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "CPU, memoria, interfaz gráfica y southbridge",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Teclado, mouse e impresora",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Únicamente con la BIOS",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "CPU, memoria, interfaz gráfica y southbridge"
+        ],
+        "module": "M2",
+        "lecture": "L1",
+        "lecture_name": "Módulo 2 - Lectura 1: Funciones y componentes de la motherboard",
+        "topic": "Chipset",
+        "priority": "ALTA",
+        "explanation": "El <b>puente norte</b> maneja lo más rápido; el sur, los demás buses y el DMA.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L1"
+      },
+      {
+        "id": 32,
+        "prompt": "¿Qué componente controla la función de acceso directo a memoria (DMA)?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Clock",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Northbridge",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "BIOS",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Southbridge",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Southbridge"
+        ],
+        "module": "M2",
+        "lecture": "L1",
+        "lecture_name": "Módulo 2 - Lectura 1: Funciones y componentes de la motherboard",
+        "topic": "Chipset",
+        "priority": "ALTA",
+        "explanation": "El <b>southbridge</b> interconecta buses como el USB y controla el DMA.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L1"
+      },
+      {
+        "id": 33,
+        "prompt": "¿Dónde se guardan las configuraciones de la BIOS?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "En una memoria CMOS alimentada por batería",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "En el registro de instrucción",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "En la memoria caché",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "En la RAM",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "En una memoria CMOS alimentada por batería"
+        ],
+        "module": "M2",
+        "lecture": "L1",
+        "lecture_name": "Módulo 2 - Lectura 1: Funciones y componentes de la motherboard",
+        "topic": "BIOS",
+        "priority": "ALTA",
+        "explanation": "La <b>CMOS</b> conserva los datos gracias a la batería.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L1"
+      },
+      {
+        "id": 34,
+        "prompt": "¿Qué es lo primero que se ejecuta al encender una computadora?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "El controlador de video",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "El sistema operativo",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "La BIOS",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "El navegador",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "La BIOS"
+        ],
+        "module": "M2",
+        "lecture": "L1",
+        "lecture_name": "Módulo 2 - Lectura 1: Funciones y componentes de la motherboard",
+        "topic": "BIOS",
+        "priority": "ALTA",
+        "explanation": "La <b>BIOS</b> prueba el hardware y luego busca el sistema operativo.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L1"
+      },
+      {
+        "id": 35,
+        "prompt": "¿Qué utiliza el generador de clock para vibrar a frecuencia constante?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Un capacitor",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Una batería de litio",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Un cristal de cuarzo",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Un láser",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Un cristal de cuarzo"
+        ],
+        "module": "M2",
+        "lecture": "L1",
+        "lecture_name": "Módulo 2 - Lectura 1: Funciones y componentes de la motherboard",
+        "topic": "Clock",
+        "priority": "ALTA",
+        "explanation": "El <b>cristal de cuarzo</b> vibra a frecuencia constante.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L1"
+      },
+      {
+        "id": 36,
+        "prompt": "¿Cuál es la desventaja principal de los dispositivos on-board?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Son más caros",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Son más lentos",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Son difíciles de reemplazar o actualizar",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "No funcionan sin zócalo",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Son difíciles de reemplazar o actualizar"
+        ],
+        "module": "M2",
+        "lecture": "L1",
+        "lecture_name": "Módulo 2 - Lectura 1: Funciones y componentes de la motherboard",
+        "topic": "On-board",
+        "priority": "ALTA",
+        "explanation": "Van <b>soldados</b>: ahorran costo, pero pierden intercambiabilidad.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L1"
+      },
+      {
+        "id": 37,
+        "prompt": "La motherboard es una placa de circuito impreso que generalmente tiene una sola capa.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M2",
+        "lecture": "L1",
+        "lecture_name": "Módulo 2 - Lectura 1: Funciones y componentes de la motherboard",
+        "topic": "Motherboard",
+        "priority": "ALTA",
+        "explanation": "Generalmente tiene <b>más de una capa</b>, separadas por material aislante.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L1"
+      },
+      {
+        "id": 38,
+        "prompt": "¿Cuántos dispositivos admite como máximo cada bus ATA?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Uno",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "127",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Dos: maestro y esclavo",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Ocho",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Dos: maestro y esclavo"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "IDE",
+        "priority": "ALTA",
+        "explanation": "En ATA uno es <b>maestro</b> y otro <b>esclavo</b>, configurados con jumpers.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 39,
+        "prompt": "En un canal full duplex los datos viajan:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "En ambos sentidos simultáneamente",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "En ambos sentidos, pero por turnos",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "En un solo sentido",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Solo desde el DCE al DTE",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "En ambos sentidos simultáneamente"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "Canales",
+        "priority": "ALTA",
+        "explanation": "<b>Full duplex</b> es simultáneo; half duplex es por turnos y simplex en un solo sentido.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 40,
+        "prompt": "¿Qué afirmación sobre SAS y SATA es correcta?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Son totalmente incompatibles",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Una controladora SATA puede usar discos SAS",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "SAS es una interfaz paralela",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Una controladora SAS puede usar discos SATA, pero no al revés",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Una controladora SAS puede usar discos SATA, pero no al revés"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "SAS",
+        "priority": "ALTA",
+        "explanation": "El conector es el mismo, pero la controladora <b>SATA no reconoce discos SAS</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 41,
+        "prompt": "¿Cuáles son interfaces paralelas? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "USB",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "SCSI",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "IDE-ATA",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Centronics",
+            "is_correct": true
+          },
+          {
+            "index": 4,
+            "text": "SATA",
+            "is_correct": false
+          },
+          {
+            "index": 5,
+            "text": "RS-232",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1,
+          2,
+          3
+        ],
+        "correct_answers": [
+          "SCSI",
+          "IDE-ATA",
+          "Centronics"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "Interfaces",
+        "priority": "ALTA",
+        "explanation": "RS-232, SATA y USB son <b>serie</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 42,
+        "prompt": "¿Cuántos dispositivos admite como máximo la topología USB?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "127",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "5",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "255",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "16",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "127"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "USB",
+        "priority": "ALTA",
+        "explanation": "Hasta <b>127 dispositivos</b> y 5 hubs externos.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 43,
+        "prompt": "¿Cuál es la tasa máxima de USB 2.0?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "480 Mbit/s",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "12 Mbit/s",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "1,5 Mbit/s",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "4,8 Gbit/s",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "480 Mbit/s"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "USB",
+        "priority": "ALTA",
+        "explanation": "12 Mbit/s es USB 1.1; 4,8 Gbit/s es USB 3.0; 1,5 Mbit/s es USB 1.0.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 44,
+        "prompt": "¿Cómo se llama la conexión RS-232 entre dos computadoras sin módem?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Simplex",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "DCE directo",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Null módem",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Full duplex",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Null módem"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "RS-232",
+        "priority": "ALTA",
+        "explanation": "Como no hay DCE, se denomina <b>null módem</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 45,
+        "prompt": "SATA utiliza configuración maestro/esclavo.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M2",
+        "lecture": "L2",
+        "lecture_name": "Módulo 2 - Lectura 2: Conexión con el exterior (interfaces)",
+        "topic": "SATA",
+        "priority": "ALTA",
+        "explanation": "SATA es <b>punto a punto</b>; maestro/esclavo es de IDE-ATA.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L2"
+      },
+      {
+        "id": 46,
+        "prompt": "¿Qué bus es unidireccional?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "De expansión",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "De control",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "De direcciones",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "De datos",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "De direcciones"
+        ],
+        "module": "M2",
+        "lecture": "L3",
+        "lecture_name": "Módulo 2 - Lectura 3: Conexión interna (buses)",
+        "topic": "Buses",
+        "priority": "ALTA",
+        "explanation": "La información va <b>de la CPU hacia</b> la memoria o la E/S. El de datos es bidireccional.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L3"
+      },
+      {
+        "id": 47,
+        "prompt": "Si el bus de direcciones tiene 16 líneas, ¿cuántas posiciones puede direccionar?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "256",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "32.768",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "65.536",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "16",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "65.536"
+        ],
+        "module": "M2",
+        "lecture": "L3",
+        "lecture_name": "Módulo 2 - Lectura 3: Conexión interna (buses)",
+        "topic": "Buses",
+        "priority": "ALTA",
+        "explanation": "2<sup>16</sup> = <b>65.536</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L3"
+      },
+      {
+        "id": 48,
+        "prompt": "En el arbitraje distribuido:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Cada dispositivo controla su propio acceso al bus",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "No hay control",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Decide siempre la memoria",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Un dispositivo controla a todos los demás",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Cada dispositivo controla su propio acceso al bus"
+        ],
+        "module": "M2",
+        "lecture": "L3",
+        "lecture_name": "Módulo 2 - Lectura 3: Conexión interna (buses)",
+        "topic": "Arbitraje",
+        "priority": "ALTA",
+        "explanation": "En el <b>centralizado</b> un dispositivo controla a todos; en el <b>distribuido</b>, cada uno a sí mismo.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L3"
+      },
+      {
+        "id": 49,
+        "prompt": "En la jerarquía clásica, ¿qué conecta el bus local?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "El módem con la red",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "La memoria principal con los periféricos",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "El disco con la impresora",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "El procesador con la memoria caché",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "El procesador con la memoria caché"
+        ],
+        "module": "M2",
+        "lecture": "L3",
+        "lecture_name": "Módulo 2 - Lectura 3: Conexión interna (buses)",
+        "topic": "Jerarquía",
+        "priority": "ALTA",
+        "explanation": "Allí ocurre cerca del <b>80 %</b> de las transacciones.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L3"
+      },
+      {
+        "id": 50,
+        "prompt": "¿Cuáles son las capas de PCI Express? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Física",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Enlace de datos",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Aplicación",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Transacción",
+            "is_correct": true
+          },
+          {
+            "index": 4,
+            "text": "Sesión",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0,
+          1,
+          3
+        ],
+        "correct_answers": [
+          "Física",
+          "Enlace de datos",
+          "Transacción"
+        ],
+        "module": "M2",
+        "lecture": "L3",
+        "lecture_name": "Módulo 2 - Lectura 3: Conexión interna (buses)",
+        "topic": "PCI Express",
+        "priority": "ALTA",
+        "explanation": "<b>Física, enlace de datos y transacción</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L3"
+      },
+      {
+        "id": 51,
+        "prompt": "¿Qué bus se diseñó exclusivamente para placas de video?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "InfiniBand",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "AGP",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "PCI",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "ISA",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "AGP"
+        ],
+        "module": "M2",
+        "lecture": "L3",
+        "lecture_name": "Módulo 2 - Lectura 3: Conexión interna (buses)",
+        "topic": "Buses",
+        "priority": "ALTA",
+        "explanation": "<b>AGP</b>: 32 bits y hasta 17 Gbps.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L3"
+      },
+      {
+        "id": 52,
+        "prompt": "La tendencia actual es reemplazar los buses paralelos por buses serie multicanal.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Verdadero"
+        ],
+        "module": "M2",
+        "lecture": "L3",
+        "lecture_name": "Módulo 2 - Lectura 3: Conexión interna (buses)",
+        "topic": "Buses",
+        "priority": "ALTA",
+        "explanation": "Permiten <b>mayor velocidad y cables más largos</b>, aunque son más difíciles de implementar.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L3"
+      },
+      {
+        "id": 53,
+        "prompt": "¿En qué técnica la CPU queda esperando y consultando el estado del módulo?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "E/S programada",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "E/S por interrupciones",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "DMA",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Arbitraje de bus",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "E/S programada"
+        ],
+        "module": "M2",
+        "lecture": "L4",
+        "lecture_name": "Módulo 2 - Lectura 4: Interconexión con periféricos de E/S",
+        "topic": "E/S",
+        "priority": "ALTA",
+        "explanation": "La <b>programada</b> es la menos eficiente: la CPU no hace otra tarea.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L4"
+      },
+      {
+        "id": 54,
+        "prompt": "¿Cuál es la ventaja del DMA?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Transfiere datos sin que la CPU intervenga en cada transferencia",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "No usa el bus del sistema",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Elimina la necesidad de memoria",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Reemplaza a la unidad de control",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Transfiere datos sin que la CPU intervenga en cada transferencia"
+        ],
+        "module": "M2",
+        "lecture": "L4",
+        "lecture_name": "Módulo 2 - Lectura 4: Interconexión con periféricos de E/S",
+        "topic": "DMA",
+        "priority": "ALTA",
+        "explanation": "El módulo de DMA toma el control del bus y <b>libera a la CPU</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L4"
+      },
+      {
+        "id": 55,
+        "prompt": "Las interrupciones que siempre se atienden se denominan:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Distribuidas",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Programadas",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Enmascarables",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "No enmascarables",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "No enmascarables"
+        ],
+        "module": "M2",
+        "lecture": "L4",
+        "lecture_name": "Módulo 2 - Lectura 4: Interconexión con periféricos de E/S",
+        "topic": "Interrupciones",
+        "priority": "ALTA",
+        "explanation": "Las <b>enmascarables</b> pueden postergarse.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L4"
+      },
+      {
+        "id": 56,
+        "prompt": "¿Qué técnicas permiten identificar al dispositivo que interrumpió? (4 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Conexión en cadena",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Escritura aplazada",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Arbitraje de bus",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Muestreo natural",
+            "is_correct": false
+          },
+          {
+            "index": 4,
+            "text": "Consulta de software",
+            "is_correct": true
+          },
+          {
+            "index": 5,
+            "text": "Varias líneas de interrupción",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "correct_answers": [
+          "Conexión en cadena",
+          "Arbitraje de bus",
+          "Consulta de software",
+          "Varias líneas de interrupción"
+        ],
+        "module": "M2",
+        "lecture": "L4",
+        "lecture_name": "Módulo 2 - Lectura 4: Interconexión con periféricos de E/S",
+        "topic": "Interrupciones",
+        "priority": "ALTA",
+        "explanation": "Son las <b>cuatro técnicas</b> de la lectura.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L4"
+      },
+      {
+        "id": 57,
+        "prompt": "¿Por qué un módulo de E/S necesita un buffer?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Para aumentar la frecuencia",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Para reemplazar a la RAM",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Por la diferencia de velocidad entre la CPU/memoria y los periféricos",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Para cifrar los datos",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Por la diferencia de velocidad entre la CPU/memoria y los periféricos"
+        ],
+        "module": "M2",
+        "lecture": "L4",
+        "lecture_name": "Módulo 2 - Lectura 4: Interconexión con periféricos de E/S",
+        "topic": "Módulo de E/S",
+        "priority": "ALTA",
+        "explanation": "El <b>almacenamiento temporal</b> evita saturar al dispositivo lento o hacer esperar al rápido.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L4"
+      },
+      {
+        "id": 58,
+        "prompt": "¿Qué elemento convierte las señales eléctricas al tipo de señal que usa el periférico?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Buffer",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Chipset",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Árbitro",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Transductor",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Transductor"
+        ],
+        "module": "M2",
+        "lecture": "L4",
+        "lecture_name": "Módulo 2 - Lectura 4: Interconexión con periféricos de E/S",
+        "topic": "Periféricos",
+        "priority": "ALTA",
+        "explanation": "El <b>transductor</b>; en un teclado, por ejemplo, traduce la pulsación.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L4"
+      },
+      {
+        "id": 59,
+        "prompt": "Al atender una interrupción, el procesador guarda el contador de programa y los registros del programa en curso.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Verdadero"
+        ],
+        "module": "M2",
+        "lecture": "L4",
+        "lecture_name": "Módulo 2 - Lectura 4: Interconexión con periféricos de E/S",
+        "topic": "Interrupciones",
+        "priority": "ALTA",
+        "explanation": "Así puede <b>retomar</b> el programa donde lo dejó.",
+        "source": "LECTURAS_ARQ",
+        "material": "M2 L4"
+      },
+      {
+        "id": 60,
+        "prompt": "¿Qué registro contiene la dirección de memoria a la que se quiere acceder?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "PC",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "MAR",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "IR",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "MBR",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "MAR"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "Registros",
+        "priority": "ALTA",
+        "explanation": "El <b>MAR</b> guarda la dirección; el <b>MBR</b>, el dato leído o a escribir.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 61,
+        "prompt": "¿Qué función cumple la MMU?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Realiza operaciones en punto flotante",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Traduce direcciones virtuales a físicas",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Genera los pulsos de reloj",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Ejecuta instrucciones vectoriales",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Traduce direcciones virtuales a físicas"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "MMU",
+        "priority": "ALTA",
+        "explanation": "La <b>MMU</b> también protege el espacio de cada programa. La FPU hace punto flotante y SIMD, vectores.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 62,
+        "prompt": "¿Cuál es el rango en complemento a 2 con 8 bits?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "0 a 255",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "−127 a +127",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "−256 a +255",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "−128 a +127",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "−128 a +127"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "Enteros",
+        "priority": "ALTA",
+        "explanation": "De −2<sup>n−1</sup> a 2<sup>n−1</sup>−1: con n=8, <b>−128 a +127</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 63,
+        "prompt": "¿Cómo se representa −3 en complemento a 2 con 3 bits?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "101",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "110",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "011",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "111",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "101"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "Enteros",
+        "priority": "ALTA",
+        "explanation": "011 → se invierte 100 → + 1 = <b>101</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 64,
+        "prompt": "¿Qué campos tiene un número en punto flotante?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Signo, mantisa y exponente",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Parte entera y parte decimal",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Etiqueta y bloque",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Dirección, condición y palabra de control",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Signo, mantisa y exponente"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "Reales",
+        "priority": "ALTA",
+        "explanation": "Valor = ± mantisa × 2<sup>exponente</sup>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 65,
+        "prompt": "¿Qué indica el flag de overflow?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Que el resultado es cero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Que hubo una interrupción",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Que el resultado excede el rango representable",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Que falló la caché",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Que el resultado excede el rango representable"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "Overflow",
+        "priority": "ALTA",
+        "explanation": "El <b>desborde</b> se avisa en el registro de estado.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 66,
+        "prompt": "Con un bus de 200 MHz y un multiplicador ×15, la CPU trabaja a:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "3000 MHz",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "1500 MHz",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "215 MHz",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "13,3 MHz",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "3000 MHz"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "Multiplicador",
+        "priority": "ALTA",
+        "explanation": "200 × 15 = <b>3000 MHz</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 67,
+        "prompt": "Hyper-Threading duplica la cantidad de núcleos físicos del procesador.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M3",
+        "lecture": "L1",
+        "lecture_name": "Módulo 3 - Lectura 1: Microprocesadores",
+        "topic": "Hyper-Threading",
+        "priority": "ALTA",
+        "explanation": "Hace que cada núcleo físico se comporte como <b>dos núcleos lógicos</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L1"
+      },
+      {
+        "id": 68,
+        "prompt": "¿En qué fase se actualiza el contador de programa?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Ejecución",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Lectura de la instrucción",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Lectura de los operandos",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Comprobación de interrupciones",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Lectura de la instrucción"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "Ciclo",
+        "priority": "ALTA",
+        "explanation": "En la <b>fase 1</b> se lee, se decodifica y se actualiza el PC.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 69,
+        "prompt": "¿Qué logra la segmentación?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Eliminar los saltos",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Evitar el uso de registros",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Reducir el tiempo total de un conjunto de instrucciones",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Reducir el tiempo de cada instrucción",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Reducir el tiempo total de un conjunto de instrucciones"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "Segmentación",
+        "priority": "ALTA",
+        "explanation": "Cada instrucción tarda lo mismo, pero <b>se solapan</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 70,
+        "prompt": "Con 4 etapas, ¿cuántas etapas de tiempo insumen 5 instrucciones segmentadas sin demoras?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "5",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "8",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "20",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "9",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "8"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "Segmentación",
+        "priority": "ALTA",
+        "explanation": "Etapas + instrucciones − 1 = 4 + 5 − 1 = <b>8</b> (sin segmentar serían 20).",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 71,
+        "prompt": "Una unidad de control cableada es:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Un tipo de caché",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Una memoria que guarda microinstrucciones",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Un bus de control",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Un circuito combinacional que transforma entradas en señales de control",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Un circuito combinacional que transforma entradas en señales de control"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "UC",
+        "priority": "ALTA",
+        "explanation": "La que usa memoria de control es la <b>microprogramada</b> (Wilkes).",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 72,
+        "prompt": "¿Qué desventaja tienen las microinstrucciones verticales?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "No tienen palabra de control",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Necesitan un decodificador",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "No se pueden almacenar",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Son más largas que las horizontales",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Necesitan un decodificador"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "Microinstrucciones",
+        "priority": "ALTA",
+        "explanation": "Codifican la palabra de control para acortarla y por eso <b>requieren decodificador</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 73,
+        "prompt": "Si el dato está en la propia instrucción, el direccionamiento es:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Directo",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Inmediato",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Implícito por pila",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Relativo a registro",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Inmediato"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "Direccionamiento",
+        "priority": "ALTA",
+        "explanation": "En el <b>inmediato</b> no hay que ir a buscar el dato.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 74,
+        "prompt": "¿Cuáles son los tipos básicos de microoperaciones? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Transferencia aplazada",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Transferencia interna con transformación",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Transferencia interna",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Transferencia asociativa",
+            "is_correct": false
+          },
+          {
+            "index": 4,
+            "text": "Transferencia externa",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1,
+          2,
+          4
+        ],
+        "correct_answers": [
+          "Transferencia interna con transformación",
+          "Transferencia interna",
+          "Transferencia externa"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "Microoperaciones",
+        "priority": "ALTA",
+        "explanation": "Son los <b>tres tipos</b> de la lectura.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 75,
+        "prompt": "¿Qué se guarda al atender una interrupción?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "El contador de programa y la palabra de estado",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "La caché L3",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Solo el resultado de la ALU",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Toda la memoria principal",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "El contador de programa y la palabra de estado"
+        ],
+        "module": "M3",
+        "lecture": "L2",
+        "lecture_name": "Módulo 3 - Lectura 2: El ciclo de instrucción y la unidad de control",
+        "topic": "Interrupciones",
+        "priority": "ALTA",
+        "explanation": "Generalmente en la <b>pila</b>, y se guarda lo mínimo para ser rápido.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L2"
+      },
+      {
+        "id": 76,
+        "prompt": "¿Qué algoritmo reemplaza la línea que hace más tiempo que no se usa?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Aleatorio",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "LRU",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "FIFO",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "LFU",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "LRU"
+        ],
+        "module": "M3",
+        "lecture": "L3",
+        "lecture_name": "Módulo 3 - Lectura 3: La memoria caché",
+        "topic": "Reemplazo",
+        "priority": "ALTA",
+        "explanation": "<b>LRU</b> (least recently used). LFU mira la cantidad de usos y FIFO, el orden de llegada.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L3"
+      },
+      {
+        "id": 77,
+        "prompt": "¿Qué política de asignación tiene la tasa de fallos más baja?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Asociativa por conjuntos",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Completamente asociativa",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Inmediata",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Directa",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Completamente asociativa"
+        ],
+        "module": "M3",
+        "lecture": "L3",
+        "lecture_name": "Módulo 3 - Lectura 3: La memoria caché",
+        "topic": "Asignación",
+        "priority": "ALTA",
+        "explanation": "El bloque puede ir a <b>cualquier línea</b>, pero es la más cara.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L3"
+      },
+      {
+        "id": 78,
+        "prompt": "En la escritura aplazada (write back) la memoria principal se actualiza:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Cuando se reemplaza la línea modificada",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Al encender la computadora",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Nunca",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "En cada escritura",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Cuando se reemplaza la línea modificada"
+        ],
+        "module": "M3",
+        "lecture": "L3",
+        "lecture_name": "Módulo 3 - Lectura 3: La memoria caché",
+        "topic": "Escritura",
+        "priority": "ALTA",
+        "explanation": "La <b>inmediata</b> (write through) escribe en ambas a la vez.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L3"
+      },
+      {
+        "id": 79,
+        "prompt": "Con tasa de fallos 10 %, acierto de 5 ns y fallo de 105 ns, el tiempo medio es:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "10,5 ns",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "15 ns",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "110 ns",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "55 ns",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "15 ns"
+        ],
+        "module": "M3",
+        "lecture": "L3",
+        "lecture_name": "Módulo 3 - Lectura 3: La memoria caché",
+        "topic": "Tiempo medio",
+        "priority": "ALTA",
+        "explanation": "0,10 × 105 + 0,90 × 5 = 10,5 + 4,5 = <b>15 ns</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L3"
+      },
+      {
+        "id": 80,
+        "prompt": "¿Qué nivel de caché suele compartirse entre varios núcleos?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "L0",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "L2",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "L1",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "L3",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "L3"
+        ],
+        "module": "M3",
+        "lecture": "L3",
+        "lecture_name": "Módulo 3 - Lectura 3: La memoria caché",
+        "topic": "Niveles",
+        "priority": "ALTA",
+        "explanation": "La <b>L3</b> está fuera de los núcleos y se reparte entre ellos.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L3"
+      },
+      {
+        "id": 81,
+        "prompt": "¿Para qué sirve la etiqueta de una línea de caché?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Para contar los fallos",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Para cifrar el dato",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Para saber qué bloque de memoria principal contiene",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Para medir la frecuencia",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Para saber qué bloque de memoria principal contiene"
+        ],
+        "module": "M3",
+        "lecture": "L3",
+        "lecture_name": "Módulo 3 - Lectura 3: La memoria caché",
+        "topic": "Líneas",
+        "priority": "ALTA",
+        "explanation": "La <b>etiqueta</b> identifica el bloque almacenado.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L3"
+      },
+      {
+        "id": 82,
+        "prompt": "En la asignación directa es imprescindible un algoritmo de reemplazo como LRU.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M3",
+        "lecture": "L3",
+        "lecture_name": "Módulo 3 - Lectura 3: La memoria caché",
+        "topic": "Caché",
+        "priority": "ALTA",
+        "explanation": "Cada bloque tiene <b>una única línea posible</b>, así que se reemplaza esa.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L3"
+      },
+      {
+        "id": 83,
+        "prompt": "¿Qué instrucciones acceden a memoria en una arquitectura RISC?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Solo LOAD y STORE",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Todas",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Solo las aritméticas",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Ninguna",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Solo LOAD y STORE"
+        ],
+        "module": "M3",
+        "lecture": "L4",
+        "lecture_name": "Módulo 3 - Lectura 4: RISC vs. CISC",
+        "topic": "RISC",
+        "priority": "ALTA",
+        "explanation": "Es una arquitectura <b>load-store</b>; el resto opera entre registros.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L4"
+      },
+      {
+        "id": 84,
+        "prompt": "¿Qué característica corresponde a CISC?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Formato de instrucción fijo y corto",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Amplio banco de registros",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Formato de instrucción de longitud variable",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Pocos modos de direccionamiento",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Formato de instrucción de longitud variable"
+        ],
+        "module": "M3",
+        "lecture": "L4",
+        "lecture_name": "Módulo 3 - Lectura 4: RISC vs. CISC",
+        "topic": "CISC",
+        "priority": "ALTA",
+        "explanation": "Las otras tres son de <b>RISC</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L4"
+      },
+      {
+        "id": 85,
+        "prompt": "¿Qué par es correcto?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Ambos son RISC",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "x86 es RISC y ARM es CISC",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Ambos son CISC",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "x86 es CISC y ARM es RISC",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "x86 es CISC y ARM es RISC"
+        ],
+        "module": "M3",
+        "lecture": "L4",
+        "lecture_name": "Módulo 3 - Lectura 4: RISC vs. CISC",
+        "topic": "Ejemplos",
+        "priority": "ALTA",
+        "explanation": "<b>x86</b> (Intel, AMD) es CISC; <b>ARM</b> es RISC.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L4"
+      },
+      {
+        "id": 86,
+        "prompt": "¿Cuáles son características de RISC? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Intercambio memoria a memoria",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Más de cien instrucciones complejas",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Formato de instrucción fijo",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Pocos modos de direccionamiento",
+            "is_correct": true
+          },
+          {
+            "index": 4,
+            "text": "Facilita la segmentación",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          2,
+          3,
+          4
+        ],
+        "correct_answers": [
+          "Formato de instrucción fijo",
+          "Pocos modos de direccionamiento",
+          "Facilita la segmentación"
+        ],
+        "module": "M3",
+        "lecture": "L4",
+        "lecture_name": "Módulo 3 - Lectura 4: RISC vs. CISC",
+        "topic": "RISC",
+        "priority": "ALTA",
+        "explanation": "Las otras dos son de <b>CISC</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L4"
+      },
+      {
+        "id": 87,
+        "prompt": "¿Cuántos ciclos de reloj puede necesitar una instrucción CISC?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Ninguno",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Más de mil",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Siempre uno",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Entre tres y nueve",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Entre tres y nueve"
+        ],
+        "module": "M3",
+        "lecture": "L4",
+        "lecture_name": "Módulo 3 - Lectura 4: RISC vs. CISC",
+        "topic": "CISC",
+        "priority": "ALTA",
+        "explanation": "En RISC casi todas se ejecutan en <b>uno o pocos</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L4"
+      },
+      {
+        "id": 88,
+        "prompt": "Los procesadores actuales son puramente CISC o puramente RISC.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M3",
+        "lecture": "L4",
+        "lecture_name": "Módulo 3 - Lectura 4: RISC vs. CISC",
+        "topic": "Tendencia",
+        "priority": "ALTA",
+        "explanation": "Cada familia <b>incorpora características de la otra</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M3 L4"
+      },
+      {
+        "id": 89,
+        "prompt": "¿Cuál es la unidad lógica más pequeña de almacenamiento?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Sector",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Cilindro",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Pista",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Clúster",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Clúster"
+        ],
+        "module": "M4",
+        "lecture": "L1",
+        "lecture_name": "Módulo 4 - Lectura 1: Sistemas de archivo",
+        "topic": "Estructura",
+        "priority": "ALTA",
+        "explanation": "El <b>clúster</b> es un grupo de sectores; el sector es la unidad <b>física</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L1"
+      },
+      {
+        "id": 90,
+        "prompt": "Un archivo de 5.000 bytes en clústeres de 4 KB, ¿cuánto slack genera?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "904 bytes",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "3.192 bytes",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "4.096 bytes",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "0 bytes",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "3.192 bytes"
+        ],
+        "module": "M4",
+        "lecture": "L1",
+        "lecture_name": "Módulo 4 - Lectura 1: Sistemas de archivo",
+        "topic": "Slack",
+        "priority": "ALTA",
+        "explanation": "Ocupa 2 clústeres: 8.192 − 5.000 = <b>3.192</b> bytes.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L1"
+      },
+      {
+        "id": 91,
+        "prompt": "¿Cuántas copias de la tabla de asignación guarda FAT?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Cuatro",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Una",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Dos",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Ninguna",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Dos"
+        ],
+        "module": "M4",
+        "lecture": "L1",
+        "lecture_name": "Módulo 4 - Lectura 1: Sistemas de archivo",
+        "topic": "FAT",
+        "priority": "ALTA",
+        "explanation": "Guarda <b>dos</b> por si una se daña.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L1"
+      },
+      {
+        "id": 92,
+        "prompt": "¿Cuál es el volumen máximo de FAT16 según la lectura?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "16 EB",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "16 MB",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "2 GB",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "2 TB",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "2 GB"
+        ],
+        "module": "M4",
+        "lecture": "L1",
+        "lecture_name": "Módulo 4 - Lectura 1: Sistemas de archivo",
+        "topic": "FAT",
+        "priority": "ALTA",
+        "explanation": "FAT12: 16 MB; <b>FAT16: 2 GB</b>; FAT32: 2 TB.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L1"
+      },
+      {
+        "id": 93,
+        "prompt": "¿Cuáles son secciones del sistema FAT? (4 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Región FAT",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Tabla maestra de archivos",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Región del directorio raíz",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Sector de arranque",
+            "is_correct": true
+          },
+          {
+            "index": 4,
+            "text": "Memoria de control",
+            "is_correct": false
+          },
+          {
+            "index": 5,
+            "text": "Región de datos",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "correct_answers": [
+          "Región FAT",
+          "Región del directorio raíz",
+          "Sector de arranque",
+          "Región de datos"
+        ],
+        "module": "M4",
+        "lecture": "L1",
+        "lecture_name": "Módulo 4 - Lectura 1: Sistemas de archivo",
+        "topic": "FAT",
+        "priority": "ALTA",
+        "explanation": "La tabla maestra de archivos es de <b>NTFS</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L1"
+      },
+      {
+        "id": 94,
+        "prompt": "¿Por qué NTFS es un sistema recuperable?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Porque no usa clústeres",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Porque usa sectores de 512 bytes fijos",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Porque lleva un registro de transacciones",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Porque guarda todo en RAM",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Porque lleva un registro de transacciones"
+        ],
+        "module": "M4",
+        "lecture": "L1",
+        "lecture_name": "Módulo 4 - Lectura 1: Sistemas de archivo",
+        "topic": "NTFS",
+        "priority": "ALTA",
+        "explanation": "CHKDSK deshace hasta el <b>último punto de confirmación</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L1"
+      },
+      {
+        "id": 95,
+        "prompt": "Puede existir una partición sin sistema de archivos.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M4",
+        "lecture": "L1",
+        "lecture_name": "Módulo 4 - Lectura 1: Sistemas de archivo",
+        "topic": "Particiones",
+        "priority": "ALTA",
+        "explanation": "Según la lectura, <b>no hay partición sin sistema de archivos</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L1"
+      },
+      {
+        "id": 96,
+        "prompt": "¿Cuál es la latencia rotacional promedio de un disco de 15.000 RPM?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "2 ms",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "0,1 ms",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "5,5 ms",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "4 ms",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "2 ms"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "HDD",
+        "priority": "ALTA",
+        "explanation": "Media vuelta: 30 / 15.000 = 0,002 s = <b>2 ms</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 97,
+        "prompt": "El tiempo que tarda el brazo en llevar el cabezal a la pista es:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Tiempo de búsqueda",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Tiempo de respuesta",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Tiempo de transferencia",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Latencia rotacional",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Tiempo de búsqueda"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "HDD",
+        "priority": "ALTA",
+        "explanation": "La <b>latencia</b> es esperar el sector; la <b>búsqueda</b>, mover el brazo.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 98,
+        "prompt": "¿Qué nivel RAID no ofrece redundancia?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "RAID 1",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "RAID 6",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "RAID 0",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "RAID 5",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "RAID 0"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "RAID",
+        "priority": "ALTA",
+        "explanation": "<b>RAID 0</b> solo reparte datos para mejorar el rendimiento.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 99,
+        "prompt": "Con 5 discos de 2 TB en RAID 5, ¿cuál es la capacidad útil?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "10 TB",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "6 TB",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "5 TB",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "8 TB",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "8 TB"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "RAID",
+        "priority": "ALTA",
+        "explanation": "Se pierde el equivalente a un disco: (5 − 1) × 2 = <b>8 TB</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 100,
+        "prompt": "¿Cuántos discos pueden fallar en RAID 6 sin perder datos?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Ninguno",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Dos",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Cuatro",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Uno",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Dos"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "RAID",
+        "priority": "ALTA",
+        "explanation": "Usa <b>doble paridad</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 101,
+        "prompt": "¿Qué operación lógica se usa para calcular la paridad en RAID 5?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "OR",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "NAND",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "XOR",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "AND",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "XOR"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "RAID",
+        "priority": "ALTA",
+        "explanation": "Con <b>XOR</b> se reconstruye la franja faltante.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 102,
+        "prompt": "¿Por qué un CD gira más lento al leer la periferia?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Porque usa pistas concéntricas",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Porque el láser lee a velocidad constante y los sectores son iguales",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Porque cambia de láser",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Porque hay menos datos",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Porque el láser lee a velocidad constante y los sectores son iguales"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "Ópticos",
+        "priority": "ALTA",
+        "explanation": "Tiene <b>una pista en espiral</b> con sectores del mismo tamaño.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 103,
+        "prompt": "¿Qué tipo de flash se usa en los discos de estado sólido?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "NAND",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "SRAM",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "NOR",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "XOR",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "NAND"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "SSD",
+        "priority": "ALTA",
+        "explanation": "La <b>NOR</b> se usa para la BIOS; la NAND escribe mejor.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 104,
+        "prompt": "¿Cuáles son desventajas de los SSD? (3 correctas)",
+        "kind": "multiple",
+        "options": [
+          {
+            "index": 0,
+            "text": "Tienen partes móviles",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Menos IOPS que un HDD",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Menor tiempo de retención de datos",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Su rendimiento decrece con el uso",
+            "is_correct": true
+          },
+          {
+            "index": 4,
+            "text": "Cantidad limitada de escrituras",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          2,
+          3,
+          4
+        ],
+        "correct_answers": [
+          "Menor tiempo de retención de datos",
+          "Su rendimiento decrece con el uso",
+          "Cantidad limitada de escrituras"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "SSD",
+        "priority": "ALTA",
+        "explanation": "No tienen partes móviles y tienen <b>muchas más IOPS</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 105,
+        "prompt": "En la memoria flash, los electrones atrapados en la compuerta flotante representan un 1.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M4",
+        "lecture": "L2",
+        "lecture_name": "Módulo 4 - Lectura 2: Medios de almacenamiento masivo",
+        "topic": "Flash",
+        "priority": "ALTA",
+        "explanation": "Representan un <b>0</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L2"
+      },
+      {
+        "id": 106,
+        "prompt": "Si la frecuencia máxima es 20 kHz, la frecuencia mínima de muestreo es:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "40 kHz",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "20 kHz",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "10 kHz",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "44,1 kHz",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "40 kHz"
+        ],
+        "module": "M4",
+        "lecture": "L3",
+        "lecture_name": "Módulo 4 - Lectura 3: Conversión analógica/digital",
+        "topic": "Nyquist",
+        "priority": "ALTA",
+        "explanation": "Al menos el <b>doble</b>: 2 × 20 = 40 kHz.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L3"
+      },
+      {
+        "id": 107,
+        "prompt": "¿Cuál es el orden correcto de PCM?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Muestreo, codificación, cuantificación",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Muestreo, cuantificación, codificación",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "Cuantificación, muestreo, codificación",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Codificación, muestreo, cuantificación",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Muestreo, cuantificación, codificación"
+        ],
+        "module": "M4",
+        "lecture": "L3",
+        "lecture_name": "Módulo 4 - Lectura 3: Conversión analógica/digital",
+        "topic": "PCM",
+        "priority": "ALTA",
+        "explanation": "Los tres procesos se ejecutan <b>en serie</b> en ese orden.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L3"
+      },
+      {
+        "id": 108,
+        "prompt": "Con muestreo a 8.000 Hz y 8 bits por muestra, la tasa de bits es:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "16.000 bps",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "1.000 bps",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "8.000 bps",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "64.000 bps",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "64.000 bps"
+        ],
+        "module": "M4",
+        "lecture": "L3",
+        "lecture_name": "Módulo 4 - Lectura 3: Conversión analógica/digital",
+        "topic": "Tasa de bits",
+        "priority": "ALTA",
+        "explanation": "v = f<sub>s</sub> × n = 8.000 × 8 = <b>64.000 bps</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L3"
+      },
+      {
+        "id": 109,
+        "prompt": "Con 10 bits por muestra, ¿cuántos niveles hay?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "10",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "100",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "512",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "1024",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "1024"
+        ],
+        "module": "M4",
+        "lecture": "L3",
+        "lecture_name": "Módulo 4 - Lectura 3: Conversión analógica/digital",
+        "topic": "Cuantificación",
+        "priority": "ALTA",
+        "explanation": "N = 2<sup>n</sup> = 2<sup>10</sup> = <b>1024</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L3"
+      },
+      {
+        "id": 110,
+        "prompt": "¿Qué elemento convierte una magnitud física en señal eléctrica?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Acondicionador",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Transductor",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "DAC",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Conversor A/D",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Transductor"
+        ],
+        "module": "M4",
+        "lecture": "L3",
+        "lecture_name": "Módulo 4 - Lectura 3: Conversión analógica/digital",
+        "topic": "Transductor",
+        "priority": "ALTA",
+        "explanation": "Por ejemplo, un <b>micrófono</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L3"
+      },
+      {
+        "id": 111,
+        "prompt": "En el muestreo de cresta plana:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Se toma una única muestra",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "No se toman muestras",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "La muestra sigue la señal durante el pulso",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "La muestra se mantiene en el nivel inicial durante el pulso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "La muestra se mantiene en el nivel inicial durante el pulso"
+        ],
+        "module": "M4",
+        "lecture": "L3",
+        "lecture_name": "Módulo 4 - Lectura 3: Conversión analógica/digital",
+        "topic": "Muestreo",
+        "priority": "ALTA",
+        "explanation": "El que sigue la señal es el <b>natural</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L3"
+      },
+      {
+        "id": 112,
+        "prompt": "Aumentando la cantidad de niveles se elimina por completo el error de cuantificación.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "Falso"
+        ],
+        "module": "M4",
+        "lecture": "L3",
+        "lecture_name": "Módulo 4 - Lectura 3: Conversión analógica/digital",
+        "topic": "Cuantificación",
+        "priority": "ALTA",
+        "explanation": "<b>Disminuye</b>; para eliminarlo harían falta infinitos niveles.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L3"
+      },
+      {
+        "id": 113,
+        "prompt": "¿Qué frecuencia de muestreo corresponde a la calidad de CD?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "8 kHz",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "16 kHz",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "22 kHz",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "44,1 kHz",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "44,1 kHz"
+        ],
+        "module": "M4",
+        "lecture": "L4",
+        "lecture_name": "Módulo 4 - Lectura 4: Dispositivos de audio y video",
+        "topic": "Audio",
+        "priority": "ALTA",
+        "explanation": "<b>44,1 kHz</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L4"
+      },
+      {
+        "id": 114,
+        "prompt": "¿Qué permite el modo full duplex en una tarjeta de sonido?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Duplicar el volumen",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Reproducir MIDI",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Grabar y reproducir al mismo tiempo",
+            "is_correct": true
+          },
+          {
+            "index": 3,
+            "text": "Usar dos parlantes",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          2
+        ],
+        "correct_answers": [
+          "Grabar y reproducir al mismo tiempo"
+        ],
+        "module": "M4",
+        "lecture": "L4",
+        "lecture_name": "Módulo 4 - Lectura 4: Dispositivos de audio y video",
+        "topic": "Audio",
+        "priority": "ALTA",
+        "explanation": "Es imprescindible para <b>videoconferencias</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L4"
+      },
+      {
+        "id": 115,
+        "prompt": "¿Por qué RCA ofrece más calidad que el mini jack?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "Porque usa fibra óptica",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "Porque es digital",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "Porque tiene más bits",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "Porque lleva los canales estéreo por separado",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "Porque lleva los canales estéreo por separado"
+        ],
+        "module": "M4",
+        "lecture": "L4",
+        "lecture_name": "Módulo 4 - Lectura 4: Dispositivos de audio y video",
+        "topic": "Audio",
+        "priority": "ALTA",
+        "explanation": "El <b>mini jack</b> lleva los dos canales juntos.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L4"
+      },
+      {
+        "id": 116,
+        "prompt": "¿Qué modelo de color usan los cartuchos de impresora?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "HSL",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "RGB",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "PCM",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "YCM",
+            "is_correct": true
+          }
+        ],
+        "correct_indices": [
+          3
+        ],
+        "correct_answers": [
+          "YCM"
+        ],
+        "module": "M4",
+        "lecture": "L4",
+        "lecture_name": "Módulo 4 - Lectura 4: Dispositivos de audio y video",
+        "topic": "Imagen",
+        "priority": "ALTA",
+        "explanation": "Amarillo, cian y magenta. <b>RGB</b> se usa en pantallas.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L4"
+      },
+      {
+        "id": 117,
+        "prompt": "La frecuencia con la que se dibuja la imagen en el monitor es:",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "El tiempo de respuesta",
+            "is_correct": false
+          },
+          {
+            "index": 1,
+            "text": "La tasa de refresco",
+            "is_correct": true
+          },
+          {
+            "index": 2,
+            "text": "La relación de aspecto",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "La resolución",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          1
+        ],
+        "correct_answers": [
+          "La tasa de refresco"
+        ],
+        "module": "M4",
+        "lecture": "L4",
+        "lecture_name": "Módulo 4 - Lectura 4: Dispositivos de audio y video",
+        "topic": "Pantallas",
+        "priority": "ALTA",
+        "explanation": "Va de 60 a 240 <b>Hz</b>. El tiempo de respuesta se mide en ms.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L4"
+      },
+      {
+        "id": 118,
+        "prompt": "¿Cómo se mide el tamaño de una pantalla?",
+        "kind": "single",
+        "options": [
+          {
+            "index": 0,
+            "text": "En pulgadas, por su diagonal",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "En Hz",
+            "is_correct": false
+          },
+          {
+            "index": 2,
+            "text": "En centímetros de ancho",
+            "is_correct": false
+          },
+          {
+            "index": 3,
+            "text": "En píxeles",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "En pulgadas, por su diagonal"
+        ],
+        "module": "M4",
+        "lecture": "L4",
+        "lecture_name": "Módulo 4 - Lectura 4: Dispositivos de audio y video",
+        "topic": "Pantallas",
+        "priority": "ALTA",
+        "explanation": "De un vértice al <b>vértice opuesto</b>.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L4"
+      },
+      {
+        "id": 119,
+        "prompt": "En Micro LED los propios LED forman los píxeles de la imagen.",
+        "kind": "vf",
+        "options": [
+          {
+            "index": 0,
+            "text": "Verdadero",
+            "is_correct": true
+          },
+          {
+            "index": 1,
+            "text": "Falso",
+            "is_correct": false
+          }
+        ],
+        "correct_indices": [
+          0
+        ],
+        "correct_answers": [
+          "Verdadero"
+        ],
+        "module": "M4",
+        "lecture": "L4",
+        "lecture_name": "Módulo 4 - Lectura 4: Dispositivos de audio y video",
+        "topic": "Pantallas",
+        "priority": "ALTA",
+        "explanation": "En <b>Mini LED</b>, en cambio, son la retroiluminación.",
+        "source": "LECTURAS_ARQ",
+        "material": "M4 L4"
+      }
+    ]
   }
 };

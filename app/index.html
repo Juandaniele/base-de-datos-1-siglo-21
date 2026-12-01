@@ -147,6 +147,12 @@
       box-shadow: 0 2px 10px rgba(124, 58, 237, 0.4);
     }
 
+    .subject-pill.active[data-subject="arq"] {
+      background: #b45309;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(180, 83, 9, 0.4);
+    }
+
     /* NAV TABS */
     .nav-tabs {
       max-width: 1440px;
@@ -418,6 +424,10 @@
     }
     .detail-section table.enum-table td.n { width: 1.8rem; color: var(--accent); font-weight: 700; text-align: right; }
     .detail-section table.enum-table td.t { width: 34%; font-weight: 700; color: var(--text-main); }
+    .detail-section table.enum-table th { text-align: left; padding: 0.35rem 0.5rem; color: var(--accent); font-size: 0.8rem; }
+    .detail-section table.enum-table.wide td.t { width: 24%; }
+    .detail-section li:has(> svg), .detail-section li:has(> table.wide) { list-style: none; }
+    .detail-section li:has(> table.wide) { overflow-x: auto; }
     .detail-section .enum-tail { display: block; margin-top: 0.3rem; }
 
     /* 3D CANVAS & VIEWER STYLES */
@@ -727,6 +737,9 @@
         <button class="subject-pill" data-subject="ia" onclick="App.switchSubject('ia')">
           <span>🧠</span> Inteligencia Artificial
         </button>
+        <button class="subject-pill" data-subject="arq" onclick="App.switchSubject('arq')">
+          <span>🖥️</span> Arquitectura del Computador
+        </button>
       </div>
 
       <!-- SEARCH & CONTROLS -->
@@ -1031,8 +1044,8 @@
   <!-- SCRIPTS -->
   <script src="js/three.min.js"></script>
   <script src="js/OrbitControls.js"></script>
-  <script src="js/subjects_data.js?v=20261127a"></script>
+  <script src="js/subjects_data.js?v=20261201a"></script>
   <script src="js/three_visualizers.js"></script>
-  <script src="js/app.js?v=20261127a"></script>
+  <script src="js/app.js?v=20261201a"></script>
 </body>
 </html>

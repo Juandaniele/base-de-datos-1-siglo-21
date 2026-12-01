@@ -135,6 +135,7 @@
     if (subId === 'bd') activeModelKey = 'bd_der';
     else if (subId === 'ing') activeModelKey = 'ing_espiral';
     else if (subId === 'ia') activeModelKey = 'ia_neural';
+    else if (subId === 'arq') activeModelKey = 'arq_vonneumann';
     loadModel(activeModelKey);
   }
 
@@ -196,6 +197,11 @@
         break;
       case 'ia_peas':
         buildPeasAgent();
+        break;
+
+      // ARQUITECTURA DEL COMPUTADOR
+      case 'arq_vonneumann':
+        buildVonNeumann();
         break;
 
       // INGENIERÍA DE SOFTWARE
@@ -270,6 +276,9 @@
       'ia_neural': { title: 'Red Neuronal Multicapa & Flujo Sináptico 3D', badge: 'Inteligencia Artificial • Deep Learning', desc: 'Estructura de perceptrón multicapa con neuronas bioluminiscentes y pulsos de datos que fluyen entre capas emulando funciones de activación y propagación hacia adelante.' },
       'ia_search': { title: 'Grafo de Búsqueda Espacial & Algoritmo A*', badge: 'Inteligencia Artificial • Heurísticas', desc: 'Grafo tridimensional de estados (caso Aerolínea TP2). Observa los valores calculados f(n) = g(n) + h(n), la frontera abierta, nodos cerrados y el camino óptimo verde neón.' },
       'ia_peas': { title: 'Agente Racional Autónomo & Radar PEAS 3D', badge: 'Inteligencia Artificial • Agentes', desc: 'Dron/Rover inteligente en entorno tridimensional con cono de escaneo de radar activo en 360°, detectando anomalías, falsas alarmas y llamadas de emergencia.' },
+
+      // ARQUITECTURA
+      'arq_vonneumann': { title: 'Arquitectura de Von Neumann 3D', badge: 'Arquitectura • M1 L3', desc: 'Memoria, unidad de control, ALU, entrada y salida conectadas por buses. Hacé clic en cada bloque para ver su función.' },
 
       // INGENIERÍA
       'ing_espiral': { title: 'Modelo Helicoidal en Espiral de Barry Boehm 3D', badge: 'Ingeniería de Software • Ciclos de Vida', desc: 'Visualización de la espiral de Boehm en 4 cuadrantes (Planificación, Análisis de Riesgos, Ingeniería y Evaluación del Cliente), con balizas de mitigación de riesgo (Caso Facturación Brasil).' },
@@ -728,6 +737,33 @@
   // =========================================================================
   // BUILDERS: INGENIERÍA DE SOFTWARE
   // =========================================================================
+  function buildVonNeumann() {
+    const group = new THREE.Group();
+    const blocks = [
+      { t: 'Memoria', x: 0, y: 12, c: 0x0284c7, d: 'Guarda datos e instrucciones (programa almacenado).' },
+      { t: 'Unidad de Control', x: -8, y: 0, c: 0xf59e0b, d: 'Decodifica las instrucciones y coordina al resto.' },
+      { t: 'ALU', x: 8, y: 0, c: 0xef4444, d: 'Realiza las operaciones aritméticas y lógicas.' },
+      { t: 'Entrada', x: -24, y: 0, c: 0x22c55e, d: 'Teclado, mouse, micrófono.' },
+      { t: 'Salida', x: 24, y: 0, c: 0xa855f7, d: 'Monitor, impresora, parlantes.' }
+    ];
+    blocks.forEach(b => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(9, 4.5, 4.5), new THREE.MeshStandardMaterial({ color: b.c, metalness: 0.4, roughness: 0.35 }));
+      mesh.position.set(b.x, b.y, 0);
+      mesh.userData = { title: b.t, details: b.d };
+      interactiveObjects.push(mesh);
+      group.add(mesh);
+      const label = makeTextSprite(b.t);
+      label.position.set(b.x, b.y + 4, 0);
+      group.add(label);
+    });
+    const mat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
+    [[0, 1], [0, 2], [1, 2], [3, 1], [2, 4]].forEach(([i, j]) => {
+      const pts = [blocks[i], blocks[j]].map(b => new THREE.Vector3(b.x, b.y, 0));
+      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    });
+    scene.add(group);
+  }
+
   function buildBoehmSpiral() {
     const group = new THREE.Group();
 
