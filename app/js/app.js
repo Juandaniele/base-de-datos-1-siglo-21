@@ -693,6 +693,9 @@
     TP3: 'Trabajo Práctico 3',
     TP4: 'Trabajo Práctico 4',
     LECTURAS: 'Lecturas de los Módulos 3 y 4',
+    ARQ_P1: 'Studocu · Preguntero 1er parcial',
+    ARQ_P2: 'Studocu · 2do parcial (recopilaciones 2022–2025)',
+    ARQ_FINAL_IA: 'Studocu · Final de práctica generado por IA (2026)',
     LECTURAS_ARQ: 'Práctica propia sobre las lecturas (M1 a M4)',
     REPASO_STUDOCU: 'Studocu · Repaso',
     INTEGRAL_STUDOCU: 'Studocu · Examen integral',
@@ -713,7 +716,7 @@
       const n = parseInt(String(q.source_date).replace(/-/g, ''), 10);
       if (!isNaN(n)) return n;
     }
-    return (q.source_year || 0) * 10000;
+    return (q.source_year || 0) * 10000 + (q.real_exam ? 1 : 0);
   }
 
   function questionSource(q) {
@@ -1187,9 +1190,9 @@
               </button>`;
     }).join('');
     box.innerHTML = `
-      <div style="font-weight: 800; color: var(--accent); margin-bottom: 0.35rem;">📝 Exámenes de práctica M3 + M4 (2.º parcial)</div>
+      <div style="font-weight: 800; color: var(--accent); margin-bottom: 0.35rem;">📝 ${sub.practice_title || 'Exámenes de práctica M3 + M4 (2.º parcial)'}</div>
       <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.6rem;">
-        ${exams.length} exámenes de 20 preguntas, sin repetir preguntas entre ellos. Mezclan las 8 lecturas de los módulos 3 y 4 y priorizan las preguntas más nuevas (Daypo 2023–2026, después el preguntero 2025). No incluyen las posibles preguntas viejas.
+        ${sub.practice_text || (exams.length + ' exámenes de 20 preguntas, sin repetir preguntas entre ellos. Mezclan las 8 lecturas de los módulos 3 y 4 y priorizan las preguntas más nuevas (Daypo 2023–2026, después el preguntero 2025). No incluyen las posibles preguntas viejas.')}
       </p>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.5rem;">${buttons}</div>`;
   }
