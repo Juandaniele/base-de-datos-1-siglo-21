@@ -693,6 +693,7 @@
     TP3: 'Trabajo Práctico 3',
     TP4: 'Trabajo Práctico 4',
     LECTURAS: 'Lecturas de los Módulos 3 y 4',
+    ARQ_FINAL_INT: 'Studocu · Parcial final integrador (2025)',
     ARQ_P1: 'Studocu · Preguntero 1er parcial',
     ARQ_P2: 'Studocu · 2do parcial (recopilaciones 2022–2025)',
     ARQ_FINAL_IA: 'Studocu · Final de práctica generado por IA (2026)',
